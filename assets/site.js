@@ -42,7 +42,7 @@
     { id: "who-gets-jailed", q: "Who gets jailed", title: "The law as a weapon",
       line: "How legal and judicial instruments may be used to sanction individuals who threaten informal power, and whether those exercising such power face accountability themselves.",
       focus: "Prosecutors, courts and the Sovereignty Protection Office", countries: "Hungary, Azerbaijan", level: "National",
-      author: "Robert Marin", status: "Draft", img: IMG.baku, cam: "CAM 06", loc: "Baku", coords: "40.409N 49.867E" },
+      author: "Robert Marin", status: "", img: IMG.baku, cam: "CAM 06", loc: "Baku", coords: "40.409N 49.867E" },
     { id: "who-resists", q: "Who resists", title: "Civil society against the network",
       line: "How civil society actors challenge these arrangements, disrupt informal networks and seek to restore accountability.",
       focus: "Protest, investigative journalism and civic organisation", countries: "Hungary, Serbia", level: "Civil society",
