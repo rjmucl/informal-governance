@@ -786,6 +786,22 @@
       (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#quiz"><div class="label">Finish &rarr;</div><h3>Take the quiz</h3></a>');
   }
 
+  /* ---------- word count for finished essays ---------- */
+  // Counts the essay text only: section headings and paragraphs. Leaves out the draft notice,
+  // the brief's question, the References heading and list, placeholder slots and the photo credit.
+  $$(".article[data-essay]").forEach(function (art) {
+    var words = 0, skip = false;
+    Array.prototype.forEach.call(art.children, function (el) {
+      if (el.tagName === "H2") skip = /^\s*references\b/i.test(el.textContent);
+      if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc")) return;
+      if (el.tagName === "H2" && /^\s*the question\b/i.test(el.textContent)) return;
+      words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length;
+    });
+    var credit = $(".credit", art);
+    var line = h("p", { class: "wc" }, '<b>Word count</b> ' + words.toLocaleString("en-GB") + ' <span>essay text only, excluding references</span>');
+    credit ? art.insertBefore(line, credit) : art.appendChild(line);
+  });
+
   /* ---------- pause looping SVG/CSS animations while off screen ---------- */
   if ("IntersectionObserver" in window) {
     $$("#loop, .p-hero").forEach(function (el) {

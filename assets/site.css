@@ -735,3 +735,9 @@ p { margin: 0 0 1em; }
   .loop-tabs button { flex: none; white-space: nowrap; padding: 12px 14px 12px 0; font-size: 13px; }
   .loop-tabs button + button { padding-left: 14px; }
 }
+
+/* word count under a finished essay */
+.article .wc { font: 400 12px/1.6 var(--mono); color: var(--ink-2); letter-spacing: .06em; margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule-2); text-transform: uppercase; }
+.article .wc b { color: var(--red); font-weight: 500; }
+.article .wc span { color: var(--ink-3); text-transform: none; letter-spacing: 0; margin-left: 8px; }
+.article .wc + .credit { margin-top: 18px; border-top: 0; padding-top: 0; }
