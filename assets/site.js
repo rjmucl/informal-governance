@@ -34,7 +34,7 @@
     { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who supplies, who profits",
       line: "How surveillance capabilities are acquired, who benefits commercially, and how procurement arrangements facilitate informal governance.",
       focus: "How Pegasus and other tools were bought, who sold them and who profited", countries: "Hungary, Poland", level: "National",
-      author: "Kira Li", status: "Draft text", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
+      author: "Kira Li", status: "", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
       line: "Why these capabilities are deployed against watchdogs, what happens to those targeted, and how surveillance potentially protects informal power from scrutiny.",
       focus: "Journalists, opposition figures and civil society under surveillance", countries: "Hungary, Serbia", level: "Individual",
@@ -308,8 +308,8 @@
     idx.innerHTML = PAGES.map(function (p, i) {
       return '<li class="rv"><a href="' + pageHref(p) + '">' +
         '<span class="n">' + pad(i + 1) + '</span>' +
-        '<span class="t"><h3>' + p.q + '</h3><p>' + p.line + '</p><span class="ml">' + p.countries + ' · ' + p.level + ' · <b>' + p.status + '</b></span></span>' +
-        '<dl><dt>Cases</dt><dd>' + p.countries + '</dd><dt>Level</dt><dd>' + p.level + '</dd><dt>By</dt><dd>' + p.author + '</dd><dt>Status</dt><dd class="st">' + p.status + '</dd></dl>' +
+        '<span class="t"><h3>' + p.q + '</h3><p>' + p.line + '</p><span class="ml">' + p.countries + ' · ' + p.level + (p.status ? ' · <b>' + p.status + '</b>' : '') + '</span></span>' +
+        '<dl><dt>Cases</dt><dd>' + p.countries + '</dd><dt>Level</dt><dd>' + p.level + '</dd><dt>By</dt><dd>' + p.author + '</dd>' + (p.status ? '<dt>Status</dt><dd class="st">' + p.status + '</dd>' : '') + '</dl>' +
         '<span class="go" aria-hidden="true">&rarr;</span>' +
         '<span class="thumb" data-cam="' + p.cam + ' · ' + p.loc + '"><img src="' + img(p.img, 440, 276) + '" alt="" loading="lazy"></span>' +
       '</a></li>';
@@ -764,7 +764,7 @@
     ph.appendChild(f);
     ph.appendChild(h("div", { class: "hero-scrim" }));
     ph.appendChild(h("div", { class: "hero-copy" },
-      '<div class="wrap"><div class="label"><b>Page ' + pad(pi + 1) + '</b><span>of 05</span><span>&middot; ' + P.status + '</span><span>&middot; By ' + P.author + '</span></div>' +
+      '<div class="wrap"><div class="label"><b>Page ' + pad(pi + 1) + '</b><span>of 05</span>' + (P.status ? '<span>&middot; ' + P.status + '</span>' : '') + '<span>&middot; By ' + P.author + '</span></div>' +
       '<h1><span class="q">' + P.q + '</span>' + P.title + '</h1></div>'));
     // tracking box on the page hero too
     var tb = $(".track", f);
@@ -777,7 +777,7 @@
 
     $("#p-meta").innerHTML =
       '<dl><dt>Cases</dt><dd>' + P.countries + '</dd><dt>Focus</dt><dd>' + P.focus + '</dd><dt>Level</dt><dd>' + P.level + '</dd>' +
-      '<dt>Author</dt><dd>' + P.author + '</dd><dt>Status</dt><dd class="st">' + P.status + '</dd></dl>' +
+      '<dt>Author</dt><dd>' + P.author + '</dd>' + (P.status ? '<dt>Status</dt><dd class="st">' + P.status + '</dd>' : '') + '</dl>' +
       '<div class="pager" aria-label="Pages">' + PAGES.map(function (p, i) { return '<a href="' + pageHref(p) + '" title="' + pad(i + 1) + " " + p.q + '"' + (i === pi ? ' aria-current="page"' : "") + '></a>'; }).join("") + '</div>';
 
     var prev = PAGES[pi - 1], next = PAGES[pi + 1];
