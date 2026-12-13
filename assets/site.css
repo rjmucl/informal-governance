@@ -741,3 +741,34 @@ p { margin: 0 0 1em; }
 .article .wc b { color: var(--red); font-weight: 500; }
 .article .wc span { color: var(--ink-3); text-transform: none; letter-spacing: 0; margin-left: 8px; }
 .article .wc + .credit { margin-top: 18px; border-top: 0; padding-top: 0; }
+
+/* ---------- finished essays: reading aids ---------- */
+/* brighter body text for the long read; the question, word count and credit keep their own colours */
+.article[data-essay] > p:not(.lede):not(.wc):not(.credit) { color: #d6d2c9; }
+.article h2[id] { scroll-margin-top: 96px; }
+
+/* "On this page" list in the sidebar (built in site.js) */
+.p-meta .toc { margin-top: 30px; }
+.p-meta .toc .label { font-size: 10px; letter-spacing: .14em; margin-bottom: 10px; }
+.p-meta .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule-2); }
+.p-meta .toc a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 1px solid transparent; font: 400 13px/1.35 var(--sans); color: var(--ink-3); text-decoration: none; }
+.p-meta .toc a:hover { color: var(--ink); }
+.p-meta .toc a.on { color: var(--ink); border-left-color: var(--red); }
+@media (max-width: 860px) { .p-meta .toc { display: none; } }
+
+/* reference lists inside a page: no running numbers, hanging indent, tighter rows */
+.article .refs.academic li { display: block; padding: 11px 0 11px 1.6em; text-indent: -1.6em; }
+.article .refs.academic li::before { content: none; }
+.article .refs.academic .rt { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.article .refs.academic .rt a { overflow-wrap: anywhere; }
+
+/* key facts strip between the page header and the essay; it sits outside .article, so it is not in the word count */
+.keyfacts { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px 64px; padding: 40px 0; border-bottom: 1px solid var(--rule); }
+.keyfacts .label { padding-top: 8px; }
+.keyfacts .kf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; }
+.keyfacts .kf div { border-left: 1px solid var(--rule-2); padding-left: 16px; }
+.keyfacts .kf b { display: block; font: 400 clamp(24px, 2.5vw, 34px)/1.1 var(--serif); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+.keyfacts .kf span { display: block; margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.keyfacts + .p-body { padding-top: 56px; }
+@media (max-width: 1000px) { .keyfacts .kf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .keyfacts { grid-template-columns: 1fr; padding: 28px 0; } .keyfacts .label { padding-top: 0; } .keyfacts + .p-body { padding-top: 32px; } }

@@ -780,6 +780,33 @@
       '<dt>Author</dt><dd>' + P.author + '</dd>' + (P.status ? '<dt>Status</dt><dd class="st">' + P.status + '</dd>' : '') + '</dl>' +
       '<div class="pager" aria-label="Pages">' + PAGES.map(function (p, i) { return '<a href="' + pageHref(p) + '" title="' + pad(i + 1) + " " + p.q + '"' + (i === pi ? ' aria-current="page"' : "") + '></a>'; }).join("") + '</div>';
 
+    // "On this page": section links in the sidebar of a finished essay (pages with data-essay)
+    var essay = $(".article[data-essay]");
+    var heads = essay ? $$("h2", essay).filter(function (el) {
+      return el.parentNode === essay && !/^\s*the question\b/i.test(el.textContent);
+    }) : [];
+    if (heads.length > 1) {
+      var used = {};
+      var toc = h("nav", { class: "toc", "aria-label": "On this page" },
+        '<div class="label">On this page</div><ol>' + heads.map(function (el, i) {
+          var id = el.id || el.textContent.toLowerCase().replace(/[^a-z0-9À-ɏ]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+          while (used[id]) id += "-" + (i + 1);
+          used[id] = true; el.id = id;
+          return '<li><a href="#' + id + '">' + el.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</a></li>';
+        }).join("") + '</ol>');
+      $("#p-meta").appendChild(toc);
+      if ("IntersectionObserver" in window) {
+        var links = $$("a", toc);
+        var spy = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        heads.forEach(function (el) { spy.observe(el); });
+      }
+    }
+
     var prev = PAGES[pi - 1], next = PAGES[pi + 1];
     $("#p-next").innerHTML =
       (prev ? '<a href="' + pageHref(prev) + '"><div class="label">&larr; Page ' + pad(pi) + '</div><h3>' + prev.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#loop"><div class="label">&larr; Back</div><h3>The loop</h3></a>') +
