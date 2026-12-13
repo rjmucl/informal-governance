@@ -34,7 +34,7 @@
     { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who supplies, who profits",
       line: "How surveillance capabilities are acquired, who benefits commercially, and how procurement arrangements facilitate informal governance.",
       focus: "How Pegasus and other tools were bought, who sold them and who profited", countries: "Hungary, Poland", level: "National",
-      author: "Kira Li", status: "Draft", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
+      author: "Kira Li", status: "Draft text", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
       line: "Why these capabilities are deployed against watchdogs, what happens to those targeted, and how surveillance potentially protects informal power from scrutiny.",
       focus: "Journalists, opposition figures and civil society under surveillance", countries: "Hungary, Serbia", level: "Individual",
