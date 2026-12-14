@@ -52,7 +52,7 @@
     { id: "who-gets-bought-abroad", q: "Who gets bought abroad", title: "Strategic corruption",
       line: "How strategic corruption and transnational relationships may protect domestic informal power from external scrutiny and accountability.",
       focus: "Budapest's relationships with Brussels, Moscow and Baku", countries: "Hungary, EU", level: "Transnational",
-      author: "Eva Vidyaeva", status: "Draft", img: IMG.strasbourg, cam: "CAM 07", loc: "Strasbourg · Palais de l'Europe", coords: "48.594N 7.774E" }
+      author: "Eva Vidyaeva", status: "", img: IMG.strasbourg, cam: "CAM 07", loc: "Strasbourg · Palais de l'Europe", coords: "48.594N 7.774E" }
   ];
   function pageHref(p) { return ROOT + "pages/" + p.id + ".html"; }
 
@@ -817,11 +817,11 @@
 
   /* ---------- word count for finished essays ---------- */
   // Counts the essay text only: section headings and paragraphs. Leaves out the draft notice,
-  // the brief's question, the References heading and list, placeholder slots and the photo credit.
+  // the brief's question, everything from the References (or Further reading) heading on, placeholder slots and the photo credit.
   $$(".article[data-essay]").forEach(function (art) {
     var words = 0, skip = false;
     Array.prototype.forEach.call(art.children, function (el) {
-      if (el.tagName === "H2") skip = /^\s*references\b/i.test(el.textContent);
+      if (el.tagName === "H2") skip = skip || /^\s*(references|further reading)\b/i.test(el.textContent);
       if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc")) return;
       if (el.tagName === "H2" && /^\s*the question\b/i.test(el.textContent)) return;
       words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length;
