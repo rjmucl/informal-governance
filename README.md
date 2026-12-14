@@ -1,13 +1,34 @@
-# Informal Governance (rebuild of the Wix site)
+# The Money Behind Digital Authoritarianism
 
-Static site, no build step. Open `index.html` or serve the folder.
+A research website on who pays for propaganda and surveillance in Eastern Europe and the Caucasus, and how that control protects the money. It is a group project for SESS0002 Governance and Corruption at the UCL School of Slavonic and East European Studies.
 
-- `index.html` is the home page: monitor-wall hero, pinned scroll story, question, numbered pages, the loop, cases, quiz, further reading. The scroll story text is the `.step` blocks in `#story`; `data-img` picks the photo.
-- `pages/*.html` holds the five topic pages. Write each entry inside `<article class="article">`. Delete the draft notice and the "Still to come" slots when the text is in.
-- `about.html` holds the about page, contributors and image credits.
-- `assets/site.js` holds `PAGES` (titles, authors, cases, level, status, photo), which drives the home index, the loop, page headers and prev/next links. Change a status from `"Draft"` here. `EVIDENCE` (same file) holds the outer nodes of the loop: name, position, linked pages, countries, source and link. The quiz questions are in `QS`.
-- `assets/site.css` holds all styles.
-- `assets/ask.js` is the "Ask the site" button: a short FAQ plus a question box. It answers by finding the closest passage in the finished pages (those with `data-essay`) and `about.html`, and quotes it with a link to its section. Nothing is generated and nothing is sent anywhere. Edit the `FAQ` list at the top of the file; new pages are picked up automatically once they have `data-essay`.
-- `assets/gip.json` is the helper's concept glossary: notes on entries and clusters of the [Global Informality Project](https://www.in-formality.com/) that bear on the site's cases. Each note has the entry title (`t`), its cluster (`c`), its author (`by`), one short phrase quoted from the entry (`q`), a summary written for this site (`s`, not the project's wording), match-only keywords (`k`) and the entry's address (`u`). The helper shows the quoted phrase, the summary and a link to the entry. The published Global Encyclopaedia of Informality is CC BY 4.0; the project reserves all rights in newer online entries, so keep quotations short and attributed, and link to the entry instead of copying it. To add a concept, add an object to `entries`.
+Live site: https://rrm-07.github.io/informal-governance/
 
-Photos are hotlinked from the Wix media CDN (static.wixstatic.com). If the Wix site is deleted, download them into `assets/` and change the `IMG` paths in `site.js`.
+## The argument
+
+The site asks whether corruption is a by-product of digital authoritarianism or the informal infrastructure that keeps it running. Its answer is that the two form a self-reinforcing loop: informal money pays for propaganda and surveillance, and that control protects the money.
+
+Hungary is the primary case throughout, from the Fidesz two-thirds majority of 2010 to the frozen EU funds and protests of 2024-25. Each page pairs it with the country that tests the same link in the loop most sharply. The analysis uses the three modalities of informal governance set out by Baez-Camargo and Ledeneva (2017): co-optation, control and camouflage. Every case has to show an informal practice (a hidden payment, a favour or selective law enforcement) or it is dropped.
+
+## The five pages
+
+| | Question | Focus | Cases | Author |
+|---|---|---|---|---|
+| 01 | Who buys the tools | How surveillance tools were bought, who sold them and who profited | Hungary, Poland | Kira Li |
+| 02 | Who gets watched | Journalists, opposition figures and civil society under surveillance | Hungary, Serbia | Denise Abdymomunova |
+| 03 | Who gets jailed | The law as a weapon: prosecutors, courts and the Sovereignty Protection Office | Hungary, Azerbaijan | Robert Marin |
+| 04 | Who resists | Protest, investigative journalism and civic organisation | Hungary, Serbia | Ruby Leng |
+| 05 | Who gets bought abroad | Strategic corruption: Budapest's relationships with Brussels, Moscow and Baku | Hungary, EU | Eva Vidyaeva |
+
+Pages 01, 03 and 05 are written; 02 and 04 are still drafts (December 2026).
+
+## On the home page
+
+- A scroll story that follows the money round the loop in six steps.
+- An interactive diagram of the loop that links each page to its evidence and can be filtered by country, with a table of the links between Hungary and the other cases.
+- A table of cases, a seven-question quiz and a further reading list.
+- "Ask the site", a question box that answers by quoting the closest passage from the finished pages. Nothing is generated and nothing typed leaves the browser.
+
+## Running it
+
+A static site with no build step: open `index.html` or serve the folder. The page list, loop evidence and quiz live in `assets/site.js`, the essays in `pages/`, and the project description, contributors and image credits in `about.html`.
