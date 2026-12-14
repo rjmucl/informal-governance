@@ -20,6 +20,8 @@
     return e;
   }
   function pad(n, l) { n = String(n); while (n.length < (l || 2)) n = "0" + n; return n; }
+  // id for a section heading; ask.js uses the same rule to link to sections
+  function slug(t) { return String(t).toLowerCase().replace(/[^a-z0-9À-ɏ]+/g, "-").replace(/^-+|-+$/g, "") || "section"; }
 
   var IMG = {
     budapest: "5970d7_da5c58dc28eb4adf8d548ce391222206~mv2.jpg",
@@ -789,7 +791,7 @@
       var used = {};
       var toc = h("nav", { class: "toc", "aria-label": "On this page" },
         '<div class="label">On this page</div><ol>' + heads.map(function (el, i) {
-          var id = el.id || el.textContent.toLowerCase().replace(/[^a-z0-9À-ɏ]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+          var id = el.id || slug(el.textContent);
           while (used[id]) id += "-" + (i + 1);
           used[id] = true; el.id = id;
           return '<li><a href="#' + id + '">' + el.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</a></li>';
@@ -845,4 +847,8 @@
   } else {
     $$(".rv").forEach(function (e) { e.classList.add("in"); });
   }
+
+  /* ---------- "Ask the site": FAQ and question box (assets/ask.js) ---------- */
+  window.IG = { ROOT: ROOT, PAGES: PAGES, slug: slug };
+  document.body.appendChild(h("script", { src: ROOT + "assets/ask.js" }));
 })();
