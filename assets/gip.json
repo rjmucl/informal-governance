@@ -1,0 +1,297 @@
+{
+ "_note": "Concept notes for the Ask the site helper, drawn from the Global Informality Project (in-formality.com). For each entry: t = entry title, by = entry author(s), q = a short phrase quoted word for word from the entry, s = a one or two sentence summary written for this site (not the entry's wording), k = extra words used only for matching questions, u = link to the entry. Read on 14 December 2026 (Blat from a copy stored on 25 October 2026). about = general notes on the project, clusters = its thematic clusters, entries = single entries. The Global Encyclopaedia of Informality is published under CC BY 4.0; other content on in-formality.com is all rights reserved, so only short quotations are used here and every note links to its source.",
+ "search": "https://www.in-formality.com/wiki/index.php?title=Special%3ASearch&fulltext=1&search=",
+ "about": [
+  {
+   "t": "Global Informality Project",
+   "q": "an interdisciplinary research project led by UCL School of Slavonic and East European Studies",
+   "s": "An online encyclopaedia of informal practices and structures from around the world, with Alena Ledeneva as Editor-in-Chief. It includes entries from over 75 countries by over 250 researchers. This site uses it for its concepts.",
+   "k": "global informality project encyclopaedia encyclopedia gip in-formality ledeneva",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Wiki_name:About"
+  },
+  {
+   "t": "What is informality?",
+   "c": "",
+   "by": "",
+   "q": "Informality is an umbrella term for a variety of unregulated human activities that go under the radar",
+   "s": "An umbrella term for unregulated activities that escape formal oversight, including hidden practices that fill the gaps formal institutions leave. The project treats them as ambivalent: they help people get by, and they can also undermine formal systems.",
+   "k": "informal practice practices informality definition",
+   "u": "https://www.in-formality.com/wiki/index.php?title=What_is_informality%3F"
+  }
+ ],
+ "clusters": [
+  {
+   "t": "Control",
+   "q": "The entries in this category explore the theme of compliance and maintaining order by controlling people",
+   "s": "A cluster of entries on keeping people compliant and maintaining order. Page 03 of this site uses control as its lens.",
+   "k": "control cluster category compliance discipline",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Control"
+  },
+  {
+   "t": "Camouflage",
+   "q": "This category unmasks the dual functionality of informal practices, subversive to the system",
+   "s": "A cluster of practices that look like one thing and do another, from socially accepted rule-bending to fronts and façades that hide more serious rule-breaking.",
+   "k": "camouflage cluster category facade front hiding",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Camouflage"
+  },
+  {
+   "t": "Co-optation",
+   "q": "Entries in this cluster describe forms of co-optation into patron–client networks",
+   "s": "A cluster on how people are recruited into patron-client networks, from above and from below, including the part political parties play in handing out resources.",
+   "k": "co-optation cooptation cluster category patronage clientelism recruitment",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Co-optation"
+  },
+  {
+   "t": "Playing the letter of the rules against their spirit",
+   "q": "These entries describe practices of enforcing the letter of the law in order to violate its spirit",
+   "s": "A cluster of practices that use the strict wording of rules to defeat their purpose, so that formal law ends up serving informal interests.",
+   "k": "letter spirit rules law loophole gaming cluster category",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Playing_the_letter_of_the_rules_against_their_spirit"
+  }
+ ],
+ "entries": [
+  {
+   "t": "Kompromat (FSU)",
+   "c": "Control",
+   "by": "Michael Mesquita",
+   "q": "compromising materials used to control or exert power over others",
+   "s": "Compromising material about a person or organisation, gathered and held to control them or to exert power over them. The threat of release can work as well as publication.",
+   "k": "compromising material blackmail dirt",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Kompromat_%28FSU%29"
+  },
+  {
+   "t": "Telefonnoe pravo (Russia)",
+   "c": "Control",
+   "by": "Alena Ledeneva with Ružica Šimić Banović and Costanza Curro",
+   "q": "informal influence or pressure exerted on the judiciary",
+   "s": "Known in English as telephone justice: the dependence of the legal system on political orders. It works through directives from above and informal requests, often oral, such as a tip-off that opens or closes a criminal case.",
+   "k": "telephone justice law courts judges pressure",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Telefonnoe_pravo_%28Russia%29"
+  },
+  {
+   "t": "Character assassination (Global)",
+   "c": "Control",
+   "by": "Sergei Samoilenko, Eric Shiraev and Jennifer Keohane",
+   "q": "a deliberate and sustained effort is made to damage the reputation or credibility of an individual",
+   "s": "A sustained, intentional campaign to damage the standing of a person, group or institution, using insults, rumours, misleading images or quotes, and smears.",
+   "k": "smear reputation defamation",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Character_assassination_%28Global%29"
+  },
+  {
+   "t": "Chernukha (Russia)",
+   "c": "Control",
+   "by": "Ilya Yablokov and Nadezhda Dreval",
+   "q": "the creation and distribution of information as a means of undermining the reputation",
+   "s": "Creating and spreading information, including unverified claims, to damage a political or business figure. It is used mainly in election campaigns, with the real sponsor hidden behind front organisations.",
+   "k": "black pr smear campaign elections disinformation",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Chernukha_(Russia)"
+  },
+  {
+   "t": "Modellváltás (Hungary)",
+   "c": "Control",
+   "by": "Barna Szalai",
+   "q": "the practice of privatising universities in Hungary while also limiting their independence from the government",
+   "s": "Universities are moved from state ownership into foundations created by the government and run by boards of trustees it appoints, most of whose members have ties to the ruling party.",
+   "k": "universities foundations privatisation model change restructuring higher education",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Modellv%C3%A1lt%C3%A1s_(Hungary)"
+  },
+  {
+   "t": "Zersetzung (GDR)",
+   "c": "Control",
+   "by": "Udo Grashoff",
+   "q": "to deter individuals from political activity and to disrupt opposition movements by creating existential uncertainty",
+   "s": "A covert method of the East German Stasi for discouraging political activity. Tactics such as rumours, blocked careers and pressure on family and friendships were tailored to each target's weak points.",
+   "k": "stasi decomposition harassment dissidents east germany",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Zersetzung_(GDR)"
+  },
+  {
+   "t": "Cyberattack (Political)",
+   "c": "Control",
+   "by": "Alistair Faulkner",
+   "q": "Attacks on political opponents using semi-state actors to exploit computer systems and disrupt data, hosts or networks",
+   "s": "Governments use semi-state actors, such as contracted hackers, against political opponents. Because the attacks are hard to trace, the state can deny involvement.",
+   "k": "hackers hacking cyber attack",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Cyberattack_(Political)"
+  },
+  {
+   "t": "Smotryashchie, kuratory (Russia)",
+   "c": "Control",
+   "by": "Andrew Wilson",
+   "q": "the term is also used for those who look after the interests of oligarchs and regional clans",
+   "s": "Informal intermediaries who handle money flows and monitor decisions for their sponsors, which lets oligarchs and regional clans keep a deniable distance from corruption.",
+   "k": "overseers curators watchers intermediaries kurator smotryashchiy",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Smotryashchie,_kuratory_(Russia)"
+  },
+  {
+   "t": "Stróman (Hungary)",
+   "c": "Camouflage",
+   "by": "David Jancsics",
+   "q": "Stróman is a Hungarian colloquial term used for a person who acts on behalf of a principal.",
+   "s": "A visible, formal owner or executive who fronts for a hidden principal. The stróman carries the legal exposure while the real owner stays out of sight.",
+   "k": "front man frontman straw strawman proxy hidden owner nominee figurehead",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Str%C3%B3man_(Hungary)"
+  },
+  {
+   "t": "Krysha (Russia, Ukraine, Belarus)",
+   "c": "Camouflage",
+   "by": "Yulia Zabyelina and Anna Buzhor",
+   "q": "individuals or organisations that provide a range of services, predominantly illicit and informal",
+   "s": "Protection and patronage offered to businesses by criminal groups, private security firms or corrupt officials. It can be extortion, or a deal in which the provider shields the business from rivals and helps it with bureaucracy.",
+   "k": "roof protection racket patron",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Krysha_%28Russia,_Ukraine,_Belarus%29"
+  },
+  {
+   "t": "Otkat (Russia)",
+   "c": "Camouflage",
+   "by": "Alexandra Vasileva",
+   "q": "Otkat is the diversion of part of the money allocated for a purchase to the person responsible for the purchase",
+   "s": "A kickback: the person handling a purchase colludes with a supplier to inflate the price, and a share of the deal is paid back, often in cash.",
+   "k": "kickback kickbacks procurement bribe",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Otkat_(Russia)"
+  },
+  {
+   "t": "Window dressing (Global)",
+   "c": "Camouflage",
+   "by": "David Leung",
+   "q": "Deliberately misleading manipulation of a company’s income statement and balance sheet",
+   "s": "Manipulating financial statements so that a company looks better than it is, for example by recognising sales early or moving debt off the balance sheet.",
+   "k": "accounts accounting creative misreporting",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Window_dressing_(Global)"
+  },
+  {
+   "t": "Astroturfing (Global)",
+   "c": "Camouflage",
+   "by": "Anna Bailey and Sergei Samoilenko",
+   "q": "the practice of artificially creating the impression of widespread public support",
+   "s": "Faking public support for a policy, cause, organisation or person where little or none exists, mainly through fake personas and sock puppets.",
+   "k": "fake grassroots trolls bots sock puppets",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Astroturfing_(Global)"
+  },
+  {
+   "t": "Dzhinsa (Russia and FSU)",
+   "c": "Camouflage",
+   "by": "Françoise Daucé",
+   "q": "a term used in Russian journalistic jargon to refer to paid-for material presented in the media as ordinary news",
+   "s": "Hidden advertising: firms and politicians pay for promotional material that is published as ordinary news.",
+   "k": "paid news hidden advertising propaganda jeans",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Dzhinsa_(Russia_and_FSU)"
+  },
+  {
+   "t": "Potemkin village (Russia)",
+   "c": "Camouflage",
+   "by": "Jessica T. Pisano",
+   "q": "A Potemkin village is a simulation: a facade meant to fool the viewer",
+   "s": "A façade built to deceive, hiding an undesirable fact or condition behind an appearance that looks real.",
+   "k": "facade simulation fake",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Potemkin_village_(Russia)"
+  },
+  {
+   "t": "Reiderstvo (Russia)",
+   "c": "Camouflage",
+   "by": "Michael Mesquita",
+   "q": "Corporate raiding by illegal, semi-legal or unethical means",
+   "s": "Taking control of a company through acquisitions that may look lawful but often rely on force, fraud, blackmail, manipulated courts or collusion with officials.",
+   "k": "corporate raiding raid hostile takeover",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Reiderstvo_(Russia)"
+  },
+  {
+   "t": "Kombinacja (Poland)",
+   "c": "Camouflage",
+   "by": "Edyta Materka",
+   "q": "the process of manipulating legal, political or cultural rules in order to access a resource",
+   "s": "Bending legal, political or cultural rules to get access to food, labour, information or power. The entry describes it as a survival strategy used across Polish history.",
+   "k": "bending rules scheme",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Kombinacja_%28Poland%29"
+  },
+  {
+   "t": "Koshelek (Russia)",
+   "c": "Camouflage",
+   "by": "George Nixon",
+   "q": "a person holding and obfuscating assets on behalf of a client, usually a politically-exposed person",
+   "s": "Often a friend or relative of the client, the koshelek keeps assets at a distance from them, which protects the assets from seizure and helps the client avoid taxes and sanctions.",
+   "k": "wallet nominee assets holder oligarch",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Koshelek_(Russia)"
+  },
+  {
+   "t": "Kumoterstwo and kolesiostwo (Poland)",
+   "c": "Co-optation",
+   "by": "Piotr Koryś and Maciej Tymiński",
+   "q": "a mutual exchange of favours between relatives, friends or colleagues",
+   "s": "Often called cronyism or favouritism in English: benefits flow inside a closed network of personal connections instead of following skill or achievement.",
+   "k": "cronyism favouritism nepotism cronies",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Kumoterstwo_and_kolesiostwo_(Poland)"
+  },
+  {
+   "t": "Party soldiers (Western Balkans)",
+   "c": "Co-optation",
+   "by": "Jovan Bliznakovski",
+   "q": "A party soldier is a person who offers extended services of political support to political parties",
+   "s": "People who give parties sustained backing, such as campaigning, attending events and promoting the party online, in return for clientelist benefits. They are recruited through personal networks or pressure on public employees.",
+   "k": "clientelism party activists serbia",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Party_soldiers_(Western_Balkans)"
+  },
+  {
+   "t": "Vote buying / Vote selling (Western Balkans)",
+   "c": "Co-optation",
+   "by": "Jovan Bliznakovski",
+   "q": "the exchange of votes for particularistic benefits",
+   "s": "A citizen's vote is traded for a benefit arranged by a party, usually cash but sometimes food, goods or small administrative favours. It is illegal across the region.",
+   "k": "elections clientelism votes serbia",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Vote_buying_/_Vote_selling_(Western_Balkans)"
+  },
+  {
+   "t": "Kormlenie (Pre-Soviet Russia)",
+   "c": "Co-optation",
+   "by": "Sergei Bogatyrev",
+   "q": "the practice in pre-modern Russia of maintaining local officials at the expense of those they governed",
+   "s": "Officials drew their income from the communities they governed: support in goods and labour, fees for justice and registrations, and gifts as signs of respect.",
+   "k": "feeding officials prebend",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Kormlenie_(Pre-Soviet_Russia)"
+  },
+  {
+   "t": "Tapş (Azerbaijan)",
+   "c": "",
+   "by": "Leyla Sayfutdinova",
+   "q": "an informal practice of obtaining favours on behalf of others",
+   "s": "One person gets a favour for someone else from a third party, so there is always an intermediary. It works through hierarchical, often kinship-based patronage networks and is used to reach capital, jobs, promotions and grades.",
+   "k": "tapsh favours intermediary patronage connections",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Tap%C5%9F_%28Azerbaijan%29"
+  },
+  {
+   "t": "Veza (Serbia and the Balkans)",
+   "c": "",
+   "by": "Dragan Stanojevic and Dragana Stokanic",
+   "q": "the use of informal contacts in order to obtain access to opportunities",
+   "s": "Meaning “connection”: people and organisations use personal ties for healthcare, permits and jobs. The practice ranges from minor favours to the illegal rigging of tenders.",
+   "k": "connections contacts ties",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Veza_(Serbia_and_the_Balkans)"
+  },
+  {
+   "t": "Krumpliosztás (Hungary)",
+   "c": "",
+   "by": "Zsofia Stavri",
+   "q": "it refers to the act of giving food to the electorate in hope to sway their votes",
+   "s": "Candidates hand out food, and sometimes discounted goods, to voters. It is usually done openly, the funds are hard to trace, and government money can be redirected to pay for it, which favours those in power.",
+   "k": "potato distribution food voters elections handouts",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Krumplioszt%C3%A1s_(Hungary)"
+  },
+  {
+   "t": "Blat (Russia)",
+   "c": "Redistribution",
+   "by": "Alena Ledeneva",
+   "q": "Getting things done through personal contacts, ‘pulling strings’ and the exchange of favours",
+   "s": "Obtaining goods, services or decisions through personal contacts and exchanged favours instead of official channels. In the Soviet period it was a way round shortages and procedure, and it outlived the USSR in a changed, more monetised form.",
+   "k": "connections favours pull strings acquaintances networks",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Blat_(Russia)"
+  },
+  {
+   "t": "Zalatwianie (Poland)",
+   "c": "Redistribution",
+   "by": "Paulina Pieprzyca",
+   "q": "carried out mostly to obtain benefits by avoiding the use of arduous legal activities or formal norms",
+   "s": "The Polish term for getting things arranged through relatives, friends or acquaintances in useful positions instead of through formal procedure. It spread under communism, when goods were scarce, and the entry says it is giving way to formal channels, especially among younger people.",
+   "k": "załatwianie arrange fix connections favours",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Zalatwianie_(Poland)"
+  }
+ ]
+}

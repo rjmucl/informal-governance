@@ -1,7 +1,8 @@
 /* Informal Governance: "Ask the site" helper.
    A question box with a short FAQ. It answers by finding the closest passage in the
-   site's own pages and quoting it with a link to its section. Nothing is generated
-   and nothing the reader types leaves the browser.
+   site's own pages and quoting it with a link to its section. For concepts it also
+   holds prepared notes on Global Informality Project entries (assets/gip.json).
+   Nothing is generated and nothing the reader types leaves the browser.
    Loaded by site.js, which passes ROOT, PAGES and slug() in window.IG.
    To edit the FAQ, change the FAQ list below. */
 
@@ -56,7 +57,8 @@
     { q: "Who wrote this site?", dynamic: "authors", href: ROOT + "about.html", src: "About the project", k: "author students group contributors made" },
     { q: "Where do the sources come from?",
       a: "Open sources only: international and regional press, investigative archives such as OCCRP, Forbidden Stories and Direkt36, comparative indicators from Freedom House, RSF and Transparency International, and the Global Encyclopaedia of Informality for concepts. Each finished page ends with its own reference list.",
-      href: ROOT + "about.html", src: "About the project", k: "references evidence data" }
+      href: ROOT + "about.html", src: "About the project", k: "references evidence data" },
+    { q: "What is the Global Informality Project?", viaSearch: true }
   ].filter(function (f) { return f.page === undefined || f.page >= 0; });
 
   FAQ.forEach(function (f) {
@@ -140,7 +142,7 @@
 
   function addDoc(d) {
     d.tok = tokens(d.text).concat(tokens(d.boost || ""));
-    if (d.kind === "faq" || d.kind === "meta") d.tok = d.tok.concat(tokens(d.boost || ""));
+    if (d.kind === "faq" || d.kind === "meta" || d.kind === "gip") d.tok = d.tok.concat(tokens(d.boost || ""));
     d.tf = {};
     d.tok.forEach(function (w) { d.tf[w] = (d.tf[w] || 0) + 1; });
     DOCS.push(d);
@@ -183,10 +185,32 @@
       .then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
   }
 
+  // Concept notes from the Global Informality Project (assets/gip.json): a short quoted phrase,
+  // a summary written for this site, and a link to the entry on in-formality.com.
+  var GIP = null;
+  function shortName(t) { return t.replace(/\s*\([^)]*\)\s*$/, ""); }
+  function readGip(data) {
+    GIP = data;
+    function add(e, cluster, general) {
+      var name = shortName(e.t);
+      addDoc({ kind: "gip", gip: e, cluster: cluster, general: general, text: e.s + " " + e.q + " " + (e.k || ""), boost: name + " " + (e.k || ""),
+               // a question "names" the entry when it contains every word of one part of its title
+               parts: name.split(/\s*[,\/]\s*|\s+and\s+/).map(tokens).filter(function (p) { return p.length; }) });
+    }
+    (data.about || []).forEach(function (e) { add(e, false, true); });
+    (data.clusters || []).forEach(function (e) { add(e, true, false); });
+    (data.entries || []).forEach(function (e) { add(e, false, false); });
+  }
+  function gipSearchLink(q) {
+    // search for the subject of the question, not the whole sentence
+    q = q.replace(/[?.!]+$/, "").replace(/^(what('s| is| are| was| does| do)|define|definition of|meaning of|explain|who (is|are))\s+((an?|the)\s+)?/i, "").replace(/\s+mean$/i, "") || q;
+    return GIP && GIP.search ? { href: GIP.search + encodeURIComponent(q), label: "Search the Global Informality Project for “" + q + "”", ext: true } : null;
+  }
+
   function build() {
     if (ready) return ready;
     FAQ.forEach(function (f) {
-      addDoc({ kind: "faq", faq: f, text: f.k || "", boost: f.q });
+      if (!f.viaSearch) addDoc({ kind: "faq", faq: f, text: f.k || "", boost: f.q });
     });
     PAGES.forEach(function (p, i) {
       addDoc({ kind: "meta", page: i, text: "author wrote by " + p.author + ". " + p.q + ". " + p.title + ". " + p.countries, boost: p.author });
@@ -195,6 +219,8 @@
       return getDoc(pageHref(i)).then(function (d) { readPage(i, d); }).catch(function () {});
     });
     jobs.push(getDoc(ROOT + "about.html").then(readAbout).catch(function () {}));
+    jobs.push(fetch(ROOT + "assets/gip.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(readGip).catch(function () {}));
     ready = Promise.all(jobs).then(function () {
       var total = 0;
       DF = {};
@@ -231,7 +257,13 @@
       });
       if (d.lede) s *= 0.6;
       if (onPage > -1 && d.page === onPage) s *= 2.5;
-      return { d: d, score: s, cover: want ? got / want : 0 };
+      var named = false;
+      if (d.kind === "gip") {
+        named = d.parts.some(function (p) { return p.every(function (w) { return seen[w]; }); });
+        // cluster names (Control, Camouflage, ...) are everyday words on these pages, so naming one earns no bonus
+        s *= d.cluster ? (named ? 1 : 0.6) : (named ? 2 : 0.8);
+      }
+      return { d: d, score: s, cover: want ? got / want : 0, named: named };
     }).filter(function (h) { return h.score > 0; }).sort(function (a, b) { return b.score - a.score; });
     return { hits: hits, terms: terms, known: known, missing: missing };
   }
@@ -267,7 +299,7 @@
       return { text: "Hello. Ask about the project, its cases or its sources, or pick one of the questions below.", suggest: true };
     }
     if (/\b(are|r) (you|u)\b.*\b(ai|bot|robot|human|real|chatgpt|gpt|claude)\b|\bwho are you\b|\bwhat are you\b|\bhow do you work\b/.test(raw)) {
-      return { text: "I am a search helper for this site. I answer by finding the closest passage in its pages and quoting it with a link. I do not write new text, and nothing you type leaves your browser." };
+      return { text: "I am a search helper for this site. I answer by finding the closest passage in its pages and quoting it with a link. For concepts I also hold prepared notes on entries from the Global Informality Project. I do not write new text when you ask, and nothing you type leaves your browser." };
     }
     var r = search(q);
     var top = r.hits[0];
@@ -276,8 +308,30 @@
     if (top && top.d.kind === "faq" && top.cover < 0.6) {
       top = r.hits.filter(function (h) { return h.d.kind !== "faq" && h.cover >= 0.34; })[0] || top;
     }
+    // "What is kompromat?" or a bare term: the encyclopaedia entry leads. Clusters (Control, Camouflage, ...) share
+    // their names with words the pages use all the time, so they compete on score like any other passage.
+    var namedHit = r.hits.filter(function (h) { return h.named; })[0];
+    var nameSet = {};
+    if (namedHit) namedHit.d.parts.forEach(function (p) { p.forEach(function (w) { nameSet[w] = 1; }); });
+    var bare = (r.terms || []).length > 0 && r.terms.every(function (w) { return nameSet[w]; });
+    var defining = bare || /^\s*(what('s| is| are| was| does| do)|define|definition|meaning|explain|who (is|are))\b/.test(raw);
+    if (namedHit && !namedHit.d.cluster && defining) top = namedHit;
+    // a question that only mentions a term ("Was kompromat used against ...?") is about the pages: they lead, the entry follows
+    else if (top && top.d.kind === "gip" && top.named && !top.d.cluster) {
+      top = r.hits.filter(function (h) { return h.d.kind !== "gip" && h.d.kind !== "faq" && h.cover >= 0.5; })[0] || top;
+    }
+    // where the site has its own short answer on a cluster's theme, that leads and the cluster is listed under it
+    if (top && top.d.kind === "gip" && top.d.cluster) {
+      top = r.hits.filter(function (h) { return h.d.kind === "faq" && h.cover >= 0.6; })[0] || top;
+    }
+    // an entry the question does not name has to match most of it, or the pages answer instead
+    if (top && top.d.kind === "gip" && !top.named && top.cover < 0.5) {
+      top = r.hits.filter(function (h) { return h.d.kind !== "gip" && h.d.kind !== "faq" && h.cover >= 0.34; })[0] || null;
+    }
     if (!top || top.cover < 0.34) {
-      return { text: "These pages do not cover that. The site is about the money behind digital authoritarianism in Hungary and its paired cases. One of these may be closer to what you need.", suggest: true };
+      var s = gipSearchLink(clean(q));
+      return { text: "These pages do not cover that. The site is about the money behind digital authoritarianism in Hungary and its paired cases. One of these may be closer to what you need.",
+               links: s && tokens(q).length ? [s] : [], suggest: true };
     }
     // flag names the site never uses (capitalised words after the first), so a near miss is not read as an answer about them
     var names = {};
@@ -290,6 +344,7 @@
       : "";
     var d = top.d, out;
     if (d.kind === "faq") out = faqAnswer(d.faq);
+    else if (d.kind === "gip") out = gipAnswer(d);
     else if (d.kind === "meta") {
       var mp = PAGES[d.page];
       out = { text: pageName(d.page) + " (" + mp.title + ") is by " + mp.author + ". Cases: " + mp.countries + "." + (mp.status ? " It is still in draft." : ""),
@@ -310,14 +365,31 @@
     if (d.kind === "faq" && d.faq.page !== undefined) used[d.faq.page + "|" + (d.faq.head ? slug(d.faq.head) : "")] = 1;
     else used[(d.page === undefined ? d.kind : d.page) + "|" + (d.headId || d.head || "")] = 1;
     out.more = [];
+    // sections of this site that use the term an encyclopaedia answer defines
+    var nameWords = d.kind === "gip" && top.named && !d.general
+      ? d.parts.filter(function (p) { return p.every(function (w) { return r.known.indexOf(w) > -1; }); })[0] : null;
     r.hits.forEach(function (h) {
-      if (h === top || out.more.length >= 2 || h.score < top.score * 0.55 || h.d.kind !== "essay" || !h.d.headId) return;
+      if (h === top || out.more.length >= 2 || h.d.kind !== "essay" || !h.d.headId) return;
+      var usesTerm = nameWords && nameWords.every(function (w) { return h.d.tf[w]; });
+      if (!usesTerm && h.score < top.score * 0.55) return;
       var key = h.d.page + "|" + h.d.headId;
       if (used[key]) return;
       used[key] = 1;
-      out.more.push({ href: pageHref(h.d.page, h.d.headId), label: "Page " + pad(h.d.page + 1) + " · " + h.d.head });
+      out.more.push({ href: pageHref(h.d.page, h.d.headId), label: (usesTerm ? "On this site: " : "") + "Page " + pad(h.d.page + 1) + " · " + h.d.head });
     });
+    // an encyclopaedia entry the question names, or one that matches nearly as well as the answer
+    var extra = r.hits.filter(function (h) {
+      return h !== top && h.d.kind === "gip" && (h.named || h.score >= top.score * 0.7);
+    })[0];
+    if (extra) out.more.push({ href: extra.d.gip.u, label: "Global Informality Project · " + extra.d.gip.t, ext: true });
     return out;
+  }
+
+  function gipAnswer(d) {
+    var e = d.gip;
+    return { from: "Global Informality Project · " + e.t, quote: "“" + e.q.replace(/[.]$/, "") + "”", sum: e.s,
+             by: (e.by ? "Entry by " + e.by + ". " : "") + "The words in quotation marks are from the linked page. The summary was written for this site.",
+             links: [{ href: e.u, label: "Read the entry on in-formality.com", ext: true }] };
   }
 
   /* ---------- interface ---------- */
@@ -340,7 +412,7 @@
       '<input type="text" name="q" maxlength="200" placeholder="Type a question about the project" aria-label="Your question">' +
       '<button type="submit">Ask</button>' +
     '</form>' +
-    '<p class="ask-note">Answers are passages from this site, not generated text. Nothing you type leaves your browser.</p>';
+    '<p class="ask-note">Answers are passages from this site and prepared notes on Global Informality Project entries, not text generated when you ask. Nothing you type leaves your browser.</p>';
 
   document.body.appendChild(btn);
   document.body.appendChild(panel);
@@ -356,7 +428,7 @@
     FAQ.forEach(function (f) {
       var li = el("li"), b = el("button", null, f.q);
       b.type = "button";
-      b.addEventListener("click", function () { ask(f.q, f); });
+      b.addEventListener("click", function () { ask(f.q, f.viaSearch ? null : f); });
       li.appendChild(b);
       ul.appendChild(li);
     });
@@ -364,9 +436,25 @@
     return box;
   }
 
+  // the encyclopaedia terms the helper holds a note on, as buttons that ask "What is X?"
+  function conceptList() {
+    var box = el("div", "ask-terms");
+    box.appendChild(el("div", "label", "Concepts from the Global Informality Project"));
+    var wrap = el("div", "ask-chips");
+    (GIP.entries || []).forEach(function (e) {
+      var name = shortName(e.t), b = el("button", null, name);
+      b.type = "button";
+      b.addEventListener("click", function () { ask("What is " + name + "?"); });
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    return box;
+  }
+
   function linkRow(l, cls) {
-    var a = el("a", cls, l.label + " →");
+    var a = el("a", cls, l.label + (l.ext ? " ↗" : " →"));
     a.href = l.href;
+    if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   }
 
@@ -380,6 +468,8 @@
       body.appendChild(el("div", "label", a.from));
       body.appendChild(el("blockquote", null, a.quote));
     }
+    if (a.sum) body.appendChild(el("p", "ask-sum", a.sum));
+    if (a.by) body.appendChild(el("p", "ask-by", a.by));
     (a.links || []).forEach(function (l) { body.appendChild(linkRow(l, "ask-src")); });
     if (a.more && a.more.length) {
       body.appendChild(el("div", "label ask-also", "Also relevant"));
@@ -409,6 +499,7 @@
       intro.appendChild(el("p", null, "Pick a question, or type your own. The helper looks through the finished pages and shows the passage that answers it."));
       intro.appendChild(faqList("Frequently asked"));
       log.appendChild(intro);
+      build().then(function () { if (intro.parentNode && GIP) intro.appendChild(conceptList()); });
     }
     build();
     if (window.matchMedia("(pointer: fine)").matches) input.focus();
