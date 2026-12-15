@@ -165,7 +165,7 @@
         if (/^the question\b/i.test(head)) { head = ""; headId = ""; } else headId = slug(head);
         return;
       }
-      if (c.tagName !== "P" || /\b(credit|wc|notice)\b/.test(c.className)) return;
+      if (c.tagName !== "P" || /\b(credit|wc|notice|method)\b/.test(c.className)) return;
       var text = clean(c.textContent);
       if (!text) return;
       addDoc({ kind: "essay", page: i, head: head, headId: headId, text: text, boost: head + " " + p.q + " " + p.title,

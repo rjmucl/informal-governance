@@ -745,6 +745,9 @@ p { margin: 0 0 1em; }
 /* ---------- finished essays: reading aids ---------- */
 /* brighter body text for the long read; the question, word count and credit keep their own colours */
 .article[data-essay] > p:not(.lede):not(.wc):not(.credit) { color: #d6d2c9; }
+/* a methods note inside an essay, and a marked space for a figure that is still to come */
+.article[data-essay] > p.method:not(.lede):not(.wc):not(.credit) { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); padding-left: 20px; border-left: 1px solid var(--rule-2); }
+.article[data-essay] > .notice { margin: 32px 0; }
 .article h2[id] { scroll-margin-top: 96px; }
 
 /* "On this page" list in the sidebar (built in site.js) */
