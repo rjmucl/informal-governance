@@ -322,49 +322,49 @@
      that use them. deg is the position on the outer ring (270 = top). */
   var EVIDENCE = [
     { name: "Pegasus purchase", deg: 292, pages: [1], c: ["Hungary", "Poland"],
-      text: "Hungary bought Pegasus for approximately €6 million under a procurement exemption that a parliamentary committee approved unanimously and without questioning. Poland's Central Anti-Corruption Bureau bought it with PLN 25 million from the Justice Fund, originally established to assist victims of crime.",
+      text: "",
       src: "Panyi (2022); PAP (2025)", url: "https://www.direkt36.hu/en/feltarulnak-a-pegasus-kemszoftver-beszerzesenek-rejtelyei/" },
     { name: "The middlemen", deg: 300, pages: [1], c: ["Hungary", "Poland"],
-      text: "Both purchases went through domestic intermediaries tied to the security establishment. Two former security officials took shares in Hungary's Communication Technologies Ltd., whose revenue rose from HUF 150 million in 2017 to HUF 3.5 billion in 2018. In Poland, Matic held exclusive distribution rights from NSO and pitched Pegasus to the bureau.",
+      text: "",
       src: "Panyi (2022); Onet (2022); Sejm (2026)", url: "https://www.onet.pl/informacje/onetwiadomosci/kto-stoi-za-firma-matic-ktora-kupila-dla-cba-pegasusa/7gdzvk6,79cfc278" },
     { name: "Justice Fund", deg: 310, pages: [1], c: ["Poland"],
-      text: "Poland's justice ministry classified the PLN 25 million under 'other activities', concealing both the recipient and the purpose. A parliamentary committee called this 'deliberately misleading the Minister of Finance'. The deputy minister who signed it off said: 'I gave an opinion on a different application.'",
+      text: "",
       src: "NIK (2021); Sejm (2026)", url: "https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3319" },
     { name: "Pegasus targets", deg: 328, pages: [2, 3], c: ["Hungary", "Azerbaijan"],
-      text: "Journalists at Direkt36, lawyers and opposition figures in Hungary, and Khadija Ismayilova in Azerbaijan, were on the Pegasus target list. Hungary's data protection authority found no violation of domestic law, and the investigation behind that finding is classified until 2050. Prosecutors closed their own inquiry in June 2022.",
+      text: "",
       src: "Pegasus Project (2021); NAIH (2022); Direkt36 (2023)", url: "https://www.direkt36.hu/en/igy-hullottak-az-igazsag-morzsai-a-pegasus-ugy-ket-eve-alatt/" },
     { name: "Panyi recording", deg: 340, pages: [2, 3], c: ["Hungary"],
-      text: "In March 2026 a recording of the journalist Szabolcs Panyi talking to a confidential source appeared in the pro-Fidesz newspaper Mandiner. Three days later the government accused him of espionage, which he denies and which carries up to 15 years. Police dismissed the complaint on 28 April, after the election.",
+      text: "",
       src: "Telex (2026); CPJ (2026); Human Rights Watch (2026)", url: "https://cpj.org/2026/04/hungary-files-espionage-charges-against-investigative-journalist-szabolcs-panyi/" },
     { name: "Women's Strike", deg: 4, pages: [2], c: ["Poland"],
-      text: "Poland's internal security agency sought permission to monitor leaders of the Women's Strike on suspicion of espionage. A court reportedly granted one such request.",
+      text: "",
       src: "Polskie Radio (2024)", url: "https://www.polskieradio.pl/395/7789/Artykul/3434045,polish-security-services-used-pegasus-spyware-to-target-feminist-protest-leaders" },
     { name: "Chilling effect", deg: 14, pages: [2], c: ["Hungary", "Poland"],
-      text: "In testimony from 26 journalists, civil society actors and lawyers, psychological responses appear in 21 accounts and concerns about professional relationships in nine. Explicit restrictions on speech are far rarer. Panyi reports that sources are 'increasingly afraid of the trouble I might bring into their life'.",
+      text: "",
       src: "Page 02, Figure 1; CPJ (2021)", url: "" },
     { name: "Sovereignty office", deg: 40, pages: [3, 4], c: ["Hungary"],
-      text: "Created by Act LXXXVIII of 2023, the Sovereignty Protection Office could not jail anyone. It could only demand information and publish its conclusions. Its first targets, in June 2024, were Transparency International Hungary and Átlátszó. Parliament abolished it on 30 June 2026 by 135 votes to 44, and the justice ministry later admitted that it had made six false statements about Átlátszó.",
+      text: "",
       src: "Telex (2024); Hungarian Conservative (2026); Átlátszó (2026)", url: "https://telex.hu/english/2024/06/25/transparency-international-hungary-and-investigative-news-portal-atlatszo-become-first-targets-of-sovereignty-protection-office" },
     { name: "Pride charge", deg: 52, pages: [3, 4], c: ["Hungary"],
-      text: "In January 2026 prosecutors charged Budapest's mayor, Gergely Karácsony, with organising the Pride march that parliament had banned the year before. He never went to prison: the open case did the work. Prosecutors dropped the charges on 4 June 2026, after the change of government.",
+      text: "",
       src: "Al Jazeera (2026); PinkNews (2026)", url: "https://www.aljazeera.com/news/2026/1/28/hungary-charges-budapest-mayor-for-allowing-banned-pride-march" },
     { name: "Elios case", deg: 64, pages: [3], c: ["Hungary", "EU"],
-      text: "OLAF examined 35 street-lighting projects worth €43.7 million (about US$50 million) won by a company once co-owned by Orbán's son-in-law, and found an organised fraud mechanism in 17. Hungarian police closed the case in November 2018 as no crime. The chief prosecutor reopened it on 3 December 2026.",
+      text: "",
       src: "Átlátszó (2026)", url: "https://english.atlatszo.hu/2026/12/04/hungary-reopens-investigation-into-street-lighting-scandal-involving-orbans-son-in-law/" },
     { name: "Baku's prisoners", deg: 76, pages: [3], c: ["Azerbaijan"],
-      text: "Khadija Ismayilova received seven and a half years in 2015; in January 2026 the European Court of Human Rights ruled that the real purpose was to silence and punish her. Seven Abzas Media journalists received up to nine years in June 2025, and nine people linked to Toplum TV received 12 to 15 years in July 2026.",
+      text: "",
       src: "ECtHR (2026); CPJ (2025); CPJ (2026)", url: "https://cpj.org/2026/07/azerbaijan-cpj-condemns-shocking-sentences-handed-down-in-toplum-tv-case/" },
     { name: "Pride ban defied", deg: 148, pages: [4], c: ["Hungary"],
-      text: "Budapest Pride went ahead in June 2025 despite a ban under the amended assembly law, with the largest crowd in its history.",
+      text: "",
       src: "Reuters (2025)", url: "https://www.reuters.com/" },
     { name: "Laundromat", deg: 184, pages: [5, 3], c: ["Azerbaijan", "Hungary"],
-      text: "On 31 August 2012 Hungary transferred the convicted killer Ramil Safarov to Baku, where he was pardoned on arrival. Six weeks earlier an Azerbaijani Laundromat shell company had begun 27 payments, totalling over $9 million, to an offshore firm with accounts in Budapest. Nothing shows that a Hungarian official was paid, and the government denied any link.",
+      text: "",
       src: "OCCRP (2017); Átlátszó (2017); RFE/RL (2017)", url: "https://www.occrp.org/en/project/the-azerbaijani-laundromat/azerbaijans-high-profile-beneficiaries" },
     { name: "Frozen EU funds", deg: 220, pages: [5], c: ["Hungary", "EU"],
-      text: "The EU froze billions of euros for Hungary in December 2022 over corruption and judicial independence, then released €10.2 billion a year later, the day before Orbán let Ukraine's accession talks open. Hungary stayed outside the European Public Prosecutor's Office until August 2026.",
+      text: "",
       src: "eucrim (2022); Teczár (2024); EUobserver (2026)", url: "https://eucrim.eu/news/council-adopted-historic-decision-on-budget-protection-vis-a-vis-hungary-conditions-also-for-rrf-payments/" },
     { name: "Paks II", deg: 256, pages: [5], c: ["Hungary"],
-      text: "In 2014 Hungary gave Rosatom the contract for two new reactors at Paks without a tender, financed by a Russian state loan of up to €10 billion. Parliament classified the deal's key details for 30 years. In 2025 the EU Court of Justice annulled the Commission's approval of state aid for the project.",
+      text: "",
       src: "World Nuclear News (2021); Moscow Times (2015); CJEU (2025)", url: "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250116en.pdf" }
   ];
 
@@ -530,7 +530,7 @@
         var e = EVIDENCE[sel.i];
         html =
           '<div class="ld-top label"><span><b>Evidence</b></span><span class="loop-steps"><button data-d="-1">&larr; prev</button><button data-d="1">next &rarr;</button></span></div>' +
-          '<h3>' + e.name + '</h3><p class="ld-line">' + e.text + '</p>' +
+          '<h3>' + e.name + '</h3>' + (e.text ? '<p class="ld-line">' + e.text + '</p>' : '') +
           '<table><tr><th>Countries</th><td>' + e.c.join(", ") + '</td></tr>' +
           '<tr><th>On pages</th><td class="chips">' + e.pages.map(function (pn) { return chip("p", pn - 1); }).join("") + '</td></tr>' +
           '<tr><th>Source</th><td>' + e.src + '</td></tr></table>' +
