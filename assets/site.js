@@ -92,7 +92,7 @@
         '<div><h5>Pages</h5><ul>' + PAGES.map(function (p, i) { return '<li><a href="' + pageHref(p) + '">' + pad(i + 1) + ' &nbsp;' + p.q + '</a></li>'; }).join("") + '</ul></div>' +
         '<div><h5>Contributors</h5><ul>' + PAGES.map(function (p) { return "<li>" + by(p) + "</li>"; }).join("") + '</ul></div>' +
       '</div>' +
-      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'credits.html">credits</a></span><span>Page allocations and titles are provisional</span></div>' +
+      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'credits.html">credits</a></span></div>' +
     '</div>');
   document.body.appendChild(foot);
 
@@ -354,9 +354,6 @@
     { name: "Baku's prisoners", deg: 76, pages: [3], c: ["Azerbaijan"],
       text: "Khadija Ismayilova received seven and a half years in 2015; in January 2026 the European Court of Human Rights ruled that the real purpose was to silence and punish her. Seven Abzas Media journalists received up to nine years in June 2025, and nine people linked to Toplum TV received 12 to 15 years in July 2026.",
       src: "ECtHR (2026); CPJ (2025); CPJ (2026)", url: "https://cpj.org/2026/07/azerbaijan-cpj-condemns-shocking-sentences-handed-down-in-toplum-tv-case/" },
-    { name: "Student protests", deg: 112, pages: [4], c: ["Serbia"],
-      text: "The protest movement that followed the Novi Sad railway station canopy collapse in November 2024, the largest Serbia has seen since 2000.",
-      src: "Balkan Insight (2024–25)", url: "https://balkaninsight.com/" },
     { name: "Pride ban defied", deg: 148, pages: [4], c: ["Hungary"],
       text: "Budapest Pride went ahead in June 2025 despite a ban under the amended assembly law, with the largest crowd in its history.",
       src: "Reuters (2025)", url: "https://www.reuters.com/" },
@@ -366,7 +363,7 @@
     { name: "Frozen EU funds", deg: 220, pages: [5], c: ["Hungary", "EU"],
       text: "The EU froze billions of euros for Hungary in December 2022 over corruption and judicial independence, then released €10.2 billion a year later, the day before Orbán let Ukraine's accession talks open. Hungary stayed outside the European Public Prosecutor's Office until August 2026.",
       src: "eucrim (2022); Teczár (2024); EUobserver (2026)", url: "https://eucrim.eu/news/council-adopted-historic-decision-on-budget-protection-vis-a-vis-hungary-conditions-also-for-rrf-payments/" },
-    { name: "Paks II", deg: 256, pages: [5], c: ["Hungary", "Russia"],
+    { name: "Paks II", deg: 256, pages: [5], c: ["Hungary"],
       text: "In 2014 Hungary gave Rosatom the contract for two new reactors at Paks without a tender, financed by a Russian state loan of up to €10 billion. Parliament classified the deal's key details for 30 years. In 2025 the EU Court of Justice annulled the Commission's approval of state aid for the project.",
       src: "World Nuclear News (2021); Moscow Times (2015); CJEU (2025)", url: "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250116en.pdf" }
   ];
@@ -454,7 +451,7 @@
     }
 
     // country filter
-    var COUNTRIES = ["Hungary", "Poland", "Serbia", "Azerbaijan", "EU", "Russia"], country = null;
+    var COUNTRIES = ["Hungary", "Poland", "Azerbaijan", "EU"], country = null;
     var fl = $("#loop-filters");
     fl.innerHTML = '<span class="label">Filter</span><button data-c="" aria-pressed="true">All</button>' +
       COUNTRIES.map(function (c) { return '<button data-c="' + c + '" aria-pressed="false">' + c + '</button>'; }).join("");
