@@ -371,21 +371,6 @@
       src: "World Nuclear News (2021); Moscow Times (2015); CJEU (2025)", url: "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250116en.pdf" }
   ];
 
-  /* Links between the countries that different pages draw on. Strong links are
-     the ones with a documented transaction or shared instrument; they are shown
-     under the loop and select the evidence that carries them. */
-  var LINKS = [
-    { a: "Hungary", b: "Azerbaijan", strong: true, pages: [3, 5], ev: ["Laundromat", "Pegasus targets", "Baku's prisoners"],
-      text: "Laundromat money and the Safarov transfer in 2012; Pegasus used on critics in both; the law used against critics, quietly in Budapest and loudly in Baku." },
-    { a: "Hungary", b: "Poland", strong: true, pages: [1, 2], ev: ["Pegasus purchase", "The middlemen", "Justice Fund", "Women's Strike", "Chilling effect"],
-      text: "Both governments bought the same spyware through well-connected middlemen, and both saw it turned on journalists and activists; Poland's parliament has since investigated the purchase." },
-    { a: "Hungary", b: "EU", strong: true, pages: [3, 5], ev: ["Frozen EU funds", "Elios case"],
-      text: "EU money is the prize, the frozen funds are the sanction and the veto is Budapest's answer. Until Hungary joined the EPPO in August 2026, fraud cases stayed at home." },
-    { a: "Hungary", b: "Serbia", strong: false, pages: [4], ev: ["Student protests", "Pride ban defied"],
-      text: "Belgrade copies Budapest's media playbook, and both now face the largest street protests in a generation." },
-    { a: "Hungary", b: "Russia", strong: false, pages: [5], ev: ["Paks II"],
-      text: "The reference model: a reactor contract awarded without a tender, a Russian state loan and thirty years of secrecy tie Budapest to Moscow." }
-  ];
 
 
   var loopSvg = $("#loop-svg");
@@ -585,24 +570,6 @@
         paint();
       });
     });
-
-    var links = $("#country-links");
-    if (links) {
-      links.innerHTML = '<thead><tr><th>Countries</th><th>Link</th><th>Through</th><th>Pages</th></tr></thead><tbody>' + LINKS.map(function (l) {
-        return '<tr><td>' + l.a + ' <span class="red">&#8644;</span> ' + l.b + '</td><td class="role' + (l.strong ? " core" : "") + '">' + (l.strong ? "Strong" : "Weaker") + '</td>' +
-          '<td><p class="lt">' + l.text + '</p><span class="chips">' + l.ev.map(function (name) {
-            var ei = EVIDENCE.findIndex(function (e) { return e.name === name; });
-            return ei > -1 ? chip("e", ei) : "";
-          }).join("") + '</span></td>' +
-          '<td><span class="pg">' + l.pages.map(function (n) { return '<a href="' + pageHref(PAGES[n - 1]) + '" title="' + PAGES[n - 1].q + '">' + n + '</a>'; }).join("") + '</span></td></tr>';
-      }).join("") + '</tbody>';
-      $$(".chip", links).forEach(function (b) {
-        b.addEventListener("click", function () {
-          auto = false; select("e", +b.getAttribute("data-i"));
-          $("#loop-svg").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
-        });
-      });
-    }
 
     select("p", 0);
     setInterval(function () { if (auto && !document.hidden) select("p", (sel.t === "p" ? sel.i + 1 : 0) % N); }, 7000);
