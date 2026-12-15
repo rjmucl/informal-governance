@@ -2,7 +2,7 @@
 
 A research website on who pays for propaganda and surveillance in Eastern Europe and the Caucasus, and how that control protects the money. It is a group project for SESS0002 Governance and Corruption at the UCL School of Slavonic and East European Studies.
 
-Live site: https://rrm-07.github.io/informal-governance/
+Live site: https://rjmucl.github.io/informal-governance/
 
 ## The argument
 
