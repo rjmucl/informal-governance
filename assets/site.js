@@ -669,12 +669,20 @@
   if (pid) {
     var pi = PAGES.findIndex(function (p) { return p.id === pid; }), P = PAGES[pi];
     var ph = $("#p-hero");
+    // the page's question, shown at the top; the "The question" heading and lede in the article are then hidden
+    var kqEl = $(".article .lede"), kqText = kqEl ? kqEl.innerHTML : P.line;
+    if (kqEl) {
+      kqEl.classList.add("kq-moved");
+      var kqH = kqEl.previousElementSibling;
+      if (kqH && kqH.tagName === "H2" && /^\s*the question\b/i.test(kqH.textContent)) kqH.classList.add("kq-moved");
+    }
     var f = feed({ img: P.img, cam: P.cam + " · " + P.coords, loc: P.loc, w: 1800, h: 1100, full: true });
     ph.appendChild(f);
     ph.appendChild(h("div", { class: "hero-scrim" }));
     ph.appendChild(h("div", { class: "hero-copy" },
       '<div class="wrap"><div class="label"><b>Page ' + pad(pi + 1) + '</b><span>of 05</span>' + (P.status ? '<span>&middot; ' + P.status + '</span>' : '') + '<span>&middot; By ' + by(P) + '</span></div>' +
-      '<h1><span class="q">' + P.q + '</span>' + P.title + '</h1></div>'));
+      '<h1><span class="q">' + P.q + '</span>' + P.title + '</h1>' +
+      (kqText ? '<p class="kq"><span class="label"><b>Key question</b></span><span class="kq-t">' + kqText + '</span></p>' : '') + '</div>'));
     // tracking box on the page hero too
     var tb = $(".track", f);
     if (!REDUCED) setInterval(function () {
@@ -808,20 +816,32 @@
     credit ? art.insertBefore(line, credit) : art.appendChild(line);
   });
 
-  /* ---------- total word count of the finished pages, in the footer ---------- */
-  // Fetches each finished page and counts it with the same rule as above, so the total updates itself.
+  /* ---------- word count of the whole website, in the footer ---------- */
+  // Counts every piece of written content a reader sees: the home page (hero line, scroll story, the project text
+  // in section 00), the loop's evidence cards, and on each page its title, key question, key facts and essay.
+  // Leaves out references, photo credits, navigation, buttons, the figure and the "Ask the site" helper.
+  // Pages are fetched, so the figure updates itself whenever any text changes.
+  function wc(t) { return (t || "").split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length; }
+  function wcAll(root, sel) { return Array.prototype.reduce.call(root.querySelectorAll(sel), function (n, el) { return n + wc(el.textContent); }, 0); }
   var totalEl = $("[data-total-wc]");
   if (totalEl && window.fetch && window.DOMParser) {
-    var done = PAGES.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !x.p.status; });
-    Promise.all(done.map(function (x) {
-      return fetch(pageHref(x.p)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
-        var art = new DOMParser().parseFromString(t, "text/html").querySelector(".article[data-essay]");
-        return art ? countWords(art) : 0;
-      });
-    })).then(function (ns) {
-      var total = ns.reduce(function (a, b) { return a + b; }, 0);
-      totalEl.innerHTML = 'Total word count <b>' + total.toLocaleString("en-GB") + '</b> &middot; pages ' +
-        done.map(function (x) { return pad(x.i + 1); }).join(", ") + ', essay text only';
+    var get = function (url) {
+      return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+    };
+    var parts = [get(ROOT + "index.html").then(function (d) {
+      return wcAll(d, ".hero h1, .hero .sub p, .story .step h2, .story .step p, #question .body > p");
+    })];
+    var cards = EVIDENCE.reduce(function (n, e) { return n + wc(e.name) + wc(e.text); }, 0);
+    PAGES.forEach(function (p) {
+      parts.push(get(pageHref(p)).then(function (d) {
+        var art = d.querySelector(".article[data-essay]");
+        return wc(p.q) + wc(p.title) + wcAll(d, ".article .lede, .keyfacts .kf b, .keyfacts .kf span") + (art ? countWords(art) : 0);
+      }));
+    });
+    Promise.all(parts).then(function (ns) {
+      var total = ns.reduce(function (a, b) { return a + b; }, cards);
+      totalEl.innerHTML = 'Website word count <b>' + total.toLocaleString("en-GB") + '</b> &middot; all pages, excluding references, credits and navigation';
     }).catch(function () { totalEl.textContent = ""; });
   }
 
