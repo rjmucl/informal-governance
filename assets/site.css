@@ -771,3 +771,8 @@ p { margin: 0 0 1em; }
   .ask { left: 0; right: 0; bottom: 0; width: auto; height: min(78vh, 640px); height: min(78svh, 640px); border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); z-index: 70; }
 }
 @media print { .ask-btn, .ask { display: none; } }
+
+/* the loop: evidence branches appear only for the selected page */
+.loop svg .ev.hide, .loop svg .edge.hide { opacity: 0 !important; pointer-events: none; }
+.loop svg .ev.hide { visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.loop svg .ev { transition: opacity .25s, visibility 0s; }

@@ -474,6 +474,11 @@
       }
       function pMatch(i) { return !country || pageHas(i, country); }
       function eMatch(i) { return !country || EVIDENCE[i].c.indexOf(country) > -1; }
+      // only the selected page's evidence is drawn (plus matches for a country filter), to keep the ring clear
+      var shown = {}, home = sel.t === "p" ? sel.i + 1 : EVIDENCE[sel.i].pages[0];
+      EVIDENCE.forEach(function (e, ei) {
+        if (linkedE[ei] || e.pages[0] === home || e.pages.indexOf(home) > -1 || (country && eMatch(ei))) shown[ei] = 1;
+      });
 
       $$(".node", loopSvg).forEach(function (n) {
         var i = +n.getAttribute("data-i");
@@ -487,12 +492,14 @@
         n.classList.toggle("lit", !!linkedE[i] && eMatch(i));
         n.classList.toggle("match", !!country && eMatch(i));
         n.classList.toggle("dim", !eMatch(i));
+        n.classList.toggle("hide", !shown[i]);
       });
       $$(".edge", loopSvg).forEach(function (ed) {
         var e = +ed.getAttribute("data-e"), p = +ed.getAttribute("data-p");
         var hot = (sel.t === "e" ? e === sel.i : p === sel.i) && eMatch(e) && pMatch(p);
         ed.classList.toggle("hot", hot);
         ed.classList.toggle("show", !hot && !!country && eMatch(e) && pMatch(p));
+        ed.classList.toggle("hide", !shown[e] || !(hot || p === home - 1 || (country && eMatch(e) && pMatch(p))));
       });
       $$(".arc", loopSvg).forEach(function (a) {
         var i = +a.getAttribute("data-i");
