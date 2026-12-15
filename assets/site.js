@@ -36,25 +36,27 @@
     { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who supplies, who profits",
       line: "How surveillance capabilities are acquired, who benefits commercially, and how procurement arrangements facilitate informal governance.",
       focus: "How Pegasus and other tools were bought, who sold them and who profited", countries: "Hungary, Poland", level: "National",
-      author: "Kira Li", status: "", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
+      author: "Journalist 1", status: "", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
       line: "Why these capabilities are deployed against watchdogs, what happens to those targeted, and how surveillance potentially protects informal power from scrutiny.",
       focus: "Journalists, opposition figures and civil society under surveillance", countries: "Hungary, Poland", level: "Individual",
-      author: "Denise Abdymomunova", status: "", img: IMG.budapest, cam: "CAM 01", loc: "Budapest · Parliament", coords: "47.507N 19.046E" },
+      author: "Journalist 2", status: "", img: IMG.budapest, cam: "CAM 01", loc: "Budapest · Parliament", coords: "47.507N 19.046E" },
     { id: "who-gets-jailed", q: "Who gets jailed", title: "The law as a weapon",
       line: "How legal and judicial instruments may be used to sanction individuals who threaten informal power, and whether those exercising such power face accountability themselves.",
       focus: "Prosecutors, courts and the Sovereignty Protection Office", countries: "Hungary, Azerbaijan", level: "National",
-      author: "Robert Marin", status: "", img: IMG.baku, cam: "CAM 06", loc: "Baku", coords: "40.409N 49.867E" },
+      author: "Journalist 3", status: "", img: IMG.baku, cam: "CAM 06", loc: "Baku", coords: "40.409N 49.867E" },
     { id: "who-resists", q: "Who resists", title: "Civil society against the network",
       line: "How civil society actors challenge these arrangements, disrupt informal networks and seek to restore accountability.",
       focus: "Protest, investigative journalism and civic organisation", countries: "Hungary, Serbia", level: "Civil society",
-      author: "Ruby Leng", status: "Draft", img: IMG.slavija, cam: "CAM 05", loc: "Belgrade · Slavija Sq", coords: "44.803N 20.467E" },
+      author: "Journalist 4", status: "Draft", img: IMG.slavija, cam: "CAM 05", loc: "Belgrade · Slavija Sq", coords: "44.803N 20.467E" },
     { id: "who-gets-bought-abroad", q: "Who gets bought abroad", title: "Strategic corruption",
       line: "How strategic corruption and transnational relationships may protect domestic informal power from external scrutiny and accountability.",
       focus: "Budapest's relationships with Brussels, Moscow and Baku", countries: "Hungary, EU", level: "Transnational",
-      author: "Eva Vidyaeva", status: "", img: IMG.strasbourg, cam: "CAM 07", loc: "Strasbourg · Palais de l'Europe", coords: "48.594N 7.774E" }
+      author: "Journalist 5", status: "", img: IMG.strasbourg, cam: "CAM 07", loc: "Strasbourg · Palais de l'Europe", coords: "48.594N 7.774E" }
   ];
   function pageHref(p) { return ROOT + "pages/" + p.id + ".html"; }
+  // contributors are shown as redacted labels ("Journalist 1" and so on)
+  function by(p) { return '<span class="redact" title="Name withheld">' + p.author + '</span>'; }
 
   /* ---------- header + footer ---------- */
   var here = document.body.getAttribute("data-nav") || "";
@@ -89,7 +91,7 @@
       '<div class="cols">' +
         '<div><h5>The project</h5><p>A group research project for SESS0002 Governance and Corruption at the UCL School of Slavonic and East European Studies. Open sources only.</p></div>' +
         '<div><h5>Pages</h5><ul>' + PAGES.map(function (p, i) { return '<li><a href="' + pageHref(p) + '">' + pad(i + 1) + ' &nbsp;' + p.q + '</a></li>'; }).join("") + '</ul></div>' +
-        '<div><h5>Contributors</h5><ul>' + PAGES.map(function (p) { return "<li>" + p.author + "</li>"; }).join("") + '</ul></div>' +
+        '<div><h5>Contributors</h5><ul>' + PAGES.map(function (p) { return "<li>" + by(p) + "</li>"; }).join("") + '</ul></div>' +
       '</div>' +
       '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'about.html#credits">credits</a></span><span>Page allocations and titles are provisional</span></div>' +
     '</div>');
@@ -309,7 +311,7 @@
       return '<li class="rv"><a href="' + pageHref(p) + '">' +
         '<span class="n">' + pad(i + 1) + '</span>' +
         '<span class="t"><h3>' + p.q + '</h3><p>' + p.line + '</p><span class="ml">' + p.countries + ' · ' + p.level + (p.status ? ' · <b>' + p.status + '</b>' : '') + '</span></span>' +
-        '<dl><dt>Cases</dt><dd>' + p.countries + '</dd><dt>Level</dt><dd>' + p.level + '</dd><dt>By</dt><dd>' + p.author + '</dd>' + (p.status ? '<dt>Status</dt><dd class="st">' + p.status + '</dd>' : '') + '</dl>' +
+        '<dl><dt>Cases</dt><dd>' + p.countries + '</dd><dt>Level</dt><dd>' + p.level + '</dd><dt>By</dt><dd>' + by(p) + '</dd>' + (p.status ? '<dt>Status</dt><dd class="st">' + p.status + '</dd>' : '') + '</dl>' +
         '<span class="go" aria-hidden="true">&rarr;</span>' +
         '<span class="thumb" data-cam="' + p.cam + ' · ' + p.loc + '"><img src="' + img(p.img, 440, 276) + '" alt="" loading="lazy"></span>' +
       '</a></li>';
@@ -524,7 +526,7 @@
         html =
           '<div class="ld-top label"><span><b>Page ' + pad(sel.i + 1) + '</b> / ' + pad(N) + '</span><span class="loop-steps"><button data-d="-1">&larr; prev</button><button data-d="1">next &rarr;</button></span></div>' +
           '<h3>' + p.q + '</h3><p class="ld-line">' + p.line + ' ' + p.focus + '.</p>' +
-          '<table><tr><th>By</th><td>' + p.author + (p.status ? ' <span class="red">(' + p.status.toLowerCase() + ')</span>' : '') + '</td></tr><tr><th>Cases</th><td>' + p.countries + '</td></tr><tr><th>Level</th><td>' + p.level + '</td></tr>' +
+          '<table><tr><th>By</th><td>' + by(p) + (p.status ? ' <span class="red">(' + p.status.toLowerCase() + ')</span>' : '') + '</td></tr><tr><th>Cases</th><td>' + p.countries + '</td></tr><tr><th>Level</th><td>' + p.level + '</td></tr>' +
           '<tr><th>Evidence</th><td class="chips">' + ev.join("") + '</td></tr>' +
           '<tr><th>Feeds into</th><td class="chips">' + chip("p", (sel.i + 1) % N) + '</td></tr></table>' +
           '<a class="textlink" href="' + pageHref(p) + '">Open page ' + pad(sel.i + 1) + ' &rarr;</a>';
@@ -675,7 +677,7 @@
     ph.appendChild(f);
     ph.appendChild(h("div", { class: "hero-scrim" }));
     ph.appendChild(h("div", { class: "hero-copy" },
-      '<div class="wrap"><div class="label"><b>Page ' + pad(pi + 1) + '</b><span>of 05</span>' + (P.status ? '<span>&middot; ' + P.status + '</span>' : '') + '<span>&middot; By ' + P.author + '</span></div>' +
+      '<div class="wrap"><div class="label"><b>Page ' + pad(pi + 1) + '</b><span>of 05</span>' + (P.status ? '<span>&middot; ' + P.status + '</span>' : '') + '<span>&middot; By ' + by(P) + '</span></div>' +
       '<h1><span class="q">' + P.q + '</span>' + P.title + '</h1></div>'));
     // tracking box on the page hero too
     var tb = $(".track", f);
@@ -688,7 +690,7 @@
 
     $("#p-meta").innerHTML =
       '<dl><dt>Cases</dt><dd>' + P.countries + '</dd><dt>Focus</dt><dd>' + P.focus + '</dd><dt>Level</dt><dd>' + P.level + '</dd>' +
-      '<dt>Author</dt><dd>' + P.author + '</dd>' + (P.status ? '<dt>Status</dt><dd class="st">' + P.status + '</dd>' : '') + '</dl>' +
+      '<dt>Author</dt><dd>' + by(P) + '</dd>' + (P.status ? '<dt>Status</dt><dd class="st">' + P.status + '</dd>' : '') + '</dl>' +
       '<div class="pager" aria-label="Pages">' + PAGES.map(function (p, i) { return '<a href="' + pageHref(p) + '" title="' + pad(i + 1) + " " + p.q + '"' + (i === pi ? ' aria-current="page"' : "") + '></a>'; }).join("") + '</div>';
 
     // "On this page": section links in the sidebar of a finished essay (pages with data-essay)

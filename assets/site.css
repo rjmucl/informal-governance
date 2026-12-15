@@ -776,3 +776,7 @@ p { margin: 0 0 1em; }
 .loop svg .ev.hide, .loop svg .edge.hide { opacity: 0 !important; pointer-events: none; }
 .loop svg .ev.hide { visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
 .loop svg .ev { transition: opacity .25s, visibility 0s; }
+
+/* redacted names: a classified-file bar over each journalist's name */
+.redact { display: inline-block; background: var(--ink); color: var(--bg); font: 500 .72em/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 0 .55em; margin: 0 .08em; vertical-align: .1em; box-shadow: 0 0 0 1px var(--ink); white-space: nowrap; cursor: help; }
+.redact::before { content: "\25A0\00a0"; color: var(--red); }
