@@ -40,7 +40,7 @@
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
       line: "Why these capabilities are deployed against watchdogs, what happens to those targeted, and how surveillance potentially protects informal power from scrutiny.",
       focus: "Journalists, opposition figures and civil society under surveillance", countries: "Hungary, Poland", level: "Individual",
-      author: "Denise Abdymomunova", status: "", img: IMG.belgrade, cam: "CAM 02", loc: "Belgrade · National Assembly", coords: "44.812N 20.466E" },
+      author: "Denise Abdymomunova", status: "", img: IMG.budapest, cam: "CAM 01", loc: "Budapest · Parliament", coords: "47.507N 19.046E" },
     { id: "who-gets-jailed", q: "Who gets jailed", title: "The law as a weapon",
       line: "How legal and judicial instruments may be used to sanction individuals who threaten informal power, and whether those exercising such power face accountability themselves.",
       focus: "Prosecutors, courts and the Sovereignty Protection Office", countries: "Hungary, Azerbaijan", level: "National",
@@ -328,9 +328,9 @@
     { name: "Pegasus targets", deg: 328, pages: [2, 3], c: ["Hungary", "Azerbaijan"],
       text: "Journalists at Direkt36, lawyers and opposition figures in Hungary, and Khadija Ismayilova in Azerbaijan, were on the Pegasus target list.",
       src: "Pegasus Project (2021); Direkt36 (2021); Forbidden Stories (2021)", url: "https://forbiddenstories.org/" },
-    { name: "Digital prison", deg: 4, pages: [2], c: ["Serbia"],
-      text: "Amnesty found Serbian police and intelligence using Cellebrite and NoviSpy spyware against journalists and activists.",
-      src: "Amnesty International Security Lab (2024)", url: "https://www.amnesty.org/" },
+    { name: "Women's Strike", deg: 4, pages: [2], c: ["Poland"],
+      text: "Poland's internal security agency sought permission to monitor leaders of the Women's Strike on suspicion of espionage. A court reportedly granted one such request.",
+      src: "Polskie Radio (2024)", url: "https://www.polskieradio.pl/395/7789/Artykul/3434045,polish-security-services-used-pegasus-spyware-to-target-feminist-protest-leaders" },
     { name: "Sovereignty office", deg: 40, pages: [3, 4], c: ["Hungary"],
       text: "Created by Act LXXXVIII of 2023, the Sovereignty Protection Office could not jail anyone. It could only demand information and publish its conclusions. Its first targets, in June 2024, were Transparency International Hungary and Átlátszó. Parliament abolished it on 30 June 2026 by 135 votes to 44.",
       src: "Telex (2024); Hungarian Conservative (2026)", url: "https://telex.hu/english/2024/06/25/transparency-international-hungary-and-investigative-news-portal-atlatszo-become-first-targets-of-sovereignty-protection-office" },
@@ -360,12 +360,12 @@
   var LINKS = [
     { a: "Hungary", b: "Azerbaijan", strong: true, pages: [3, 5], ev: ["Laundromat", "Pegasus targets", "Selective prosecution"],
       text: "Laundromat money and the Safarov transfer in 2012; Pegasus used on critics in both; prosecutors who choose whom to pursue." },
-    { a: "Hungary", b: "Poland", strong: true, pages: [1], ev: ["Pegasus purchase"],
-      text: "Both governments bought the same spyware; only Poland has since put the buyers in the dock." },
+    { a: "Hungary", b: "Poland", strong: true, pages: [1, 2], ev: ["Pegasus purchase", "Women's Strike"],
+      text: "Both governments bought the same spyware and both saw it turned on journalists and activists; only Poland has since put the buyers in the dock." },
     { a: "Hungary", b: "EU", strong: true, pages: [3, 5], ev: ["Frozen EU funds", "Selective prosecution"],
       text: "EU money is the prize, the frozen funds are the sanction and the veto is Budapest's answer. Until Hungary joined the EPPO in August 2026, fraud cases stayed at home." },
-    { a: "Hungary", b: "Serbia", strong: false, pages: [2, 4], ev: ["Digital prison", "Student protests", "Pride ban defied"],
-      text: "Belgrade copies Budapest's media and surveillance playbook, and both now face the largest street protests in a generation." },
+    { a: "Hungary", b: "Serbia", strong: false, pages: [4], ev: ["Student protests", "Pride ban defied"],
+      text: "Belgrade copies Budapest's media playbook, and both now face the largest street protests in a generation." },
     { a: "Hungary", b: "Russia", strong: false, pages: [5], ev: ["Paks II and the IIB"],
       text: "The reference model: energy contracts and a sanctioned bank tie Budapest to Moscow while it vetoes EU measures." }
   ];
@@ -680,7 +680,7 @@
   var cases = $("#cases");
   if (cases) {
     var CASES = [
-      ["Hungary", "Core", [1, 2, 3, 4, 5]], ["Poland", "Paired case", [1]], ["Serbia", "Paired case", [2, 4]],
+      ["Hungary", "Core", [1, 2, 3, 4, 5]], ["Poland", "Paired case", [1, 2]], ["Serbia", "Paired case", [4]],
       ["Azerbaijan", "Paired case", [3]], ["EU", "Receiving end", [5]], ["Russia", "Reference model", []]
     ];
     cases.innerHTML = '<thead><tr><th>Case</th><th>Role</th><th>Pages</th></tr></thead><tbody>' + CASES.map(function (c) {

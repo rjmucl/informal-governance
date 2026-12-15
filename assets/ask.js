@@ -27,7 +27,7 @@
   }
 
   /* ---------- FAQ: short answers taken from the pages, each with a link to its source ---------- */
-  var P1 = pageIndex("who-buys-the-tools"), P3 = pageIndex("who-gets-jailed");
+  var P1 = pageIndex("who-buys-the-tools"), P2 = pageIndex("who-gets-watched"), P3 = pageIndex("who-gets-jailed"), P5 = pageIndex("who-gets-bought-abroad");
   var FAQ = [
     { q: "What is this project arguing?",
       a: "That corruption and information control form a self-reinforcing loop. Informal money pays for propaganda and surveillance, and that control protects the money. Each of the five pages tests one link in the loop, with Hungary as the primary case.",
@@ -36,11 +36,17 @@
       a: "Every case must show a hidden payment, a favour, or selective law enforcement. Cases where none can be shown are dropped.",
       href: ROOT + "about.html", src: "About the project", k: "analytical test criteria" },
     { q: "Which countries does the site cover?",
-      a: "Hungary is the primary case on every page. It is paired with Poland on acquisition, Serbia on surveillance and resistance, Azerbaijan on the courts, and the EU itself on the money from abroad. Russia is the reference model.",
+      a: "Hungary is the primary case on every page. It is paired with Poland on acquisition and surveillance, Serbia on resistance, Azerbaijan on the courts, and the EU itself on the money from abroad. Russia is the reference model.",
       href: ROOT + "about.html", src: "About the project", k: "cases covered where" },
     { q: "How did Hungary and Poland pay for Pegasus?",
       a: "Both bought it through domestic commercial intermediaries. Hungary paid approximately €6 million through Communication Technologies Ltd. In Poland, PLN 25 million came from the Justice Fund, which was originally established to assist victims of crime.",
       page: P1, k: "cost price spyware bought" },
+    { q: "Why are watchdogs put under surveillance?",
+      a: "Because knowing what investigators know protects those in power. Surveillance lets governing elites recover the informational advantage that accountability erodes. In March 2026 a recording of the Hungarian journalist Szabolcs Panyi talking to a confidential source appeared in the pro-Fidesz newspaper Mandiner. Three days later the government accused him of espionage, which he denies.",
+      page: P2, head: "Why watchdogs are being watched", k: "journalists spied monitored targets Panyi kompromat reason" },
+    { q: "Does surveillance silence journalists?",
+      a: "Mostly not. In testimony from 26 journalists, civil society actors and lawyers in Hungary and Poland, psychological responses appear in 21 accounts, while explicit restrictions on speech and investigation are far less frequent. The work continues but is impeded, largely because sources grow afraid. The watchdog retains its voice but loses some of its bite.",
+      page: P2, head: "Effect on watchdogs", k: "chilling effect self-censorship sources testimony figure impact" },
     { q: "Did Hungary jail its critics?",
       a: "Almost none of them. The law was still used as a weapon: it investigated, charged and smeared people who threatened the network around Viktor Orbán, and it looked away from those inside it.",
       page: P3, head: "Almost nobody", k: "journalists opponents prison" },
@@ -53,6 +59,15 @@
     { q: "How does Azerbaijan differ from Hungary?",
       a: "Azerbaijan uses the loud form of control: journalists receive long prison sentences, such as 12 to 15 years in the Toplum TV case. Hungary's courts kept some independence and EU law applied. Azerbaijan has neither restraint.",
       page: P3, head: "Azerbaijan: the same practice without limits", k: "compare comparison difference" },
+    { q: "What is strategic corruption?",
+      a: "Zelikow et al. (2020) describe it as graft used as foreign policy: one state uses bribes, favours or preferential deals to sway another's decisions. Page 05 applies two tests: each case must cross a border in pursuit of a state aim and show an informal practice. Orbán's Hungary was a target, but also a trader.",
+      page: P5, head: "A market in favours", k: "definition define meaning foreign policy bribes abroad Zelikow" },
+    { q: "Did the EU trade frozen funds for Hungary's veto?",
+      a: "Officially, no. On 13 December 2023 the Commission released €10.2 billion, saying Hungary's judicial reforms met its conditions. The next day Orbán left the room so that the other leaders could open Ukraine's accession talks without him. Officially, the money rewarded reforms. The timing suggested a trade.",
+      page: P5, head: "Brussels: funds and vetoes", k: "Brussels Commission Ukraine accession blackmail release billion conditionality" },
+    { q: "What was the Safarov transfer?",
+      a: "In August 2012 Hungary sent Ramil Safarov, an Azerbaijani officer serving life for killing an Armenian officer in Budapest, back to Azerbaijan, where he was pardoned on arrival. Six weeks earlier a Laundromat shell company had begun payments of over $9 million to an offshore firm with accounts in Budapest. Nothing shows that a Hungarian official was paid, and the government denied any link.",
+      page: P5, head: "Baku: the Safarov transfer", k: "Azerbaijan Laundromat Armenia pardon Velasco payments Baku" },
     { q: "Which pages are finished?", dynamic: "status", k: "written draft ready status" },
     { q: "Who wrote this site?", dynamic: "authors", href: ROOT + "about.html", src: "About the project", k: "author students group contributors made" },
     { q: "Where do the sources come from?",
