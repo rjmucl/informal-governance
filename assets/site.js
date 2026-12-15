@@ -800,6 +800,9 @@
   // Counts the essay text only: section headings and paragraphs. Leaves out the draft notice,
   // the brief's question, everything from the References (or Further reading) heading on, placeholder slots and the photo credit.
   function countWords(art) {
+    // a page's own count, supplied by its author (data-wc on the article), takes precedence over the computed one
+    var given = art.getAttribute("data-wc");
+    if (given && /^\d+$/.test(given)) return +given;
     var words = 0, skip = false;
     Array.prototype.forEach.call(art.children, function (el) {
       if (el.tagName === "H2") skip = skip || /^\s*(references|further reading)\b/i.test(el.textContent);
