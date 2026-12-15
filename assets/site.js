@@ -69,7 +69,6 @@
       '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
       '<nav class="nav" id="nav">' +
         '<a href="' + ROOT + 'index.html#loop">The loop</a>' +
-        '<a href="' + ROOT + 'about.html"' + (here === "about" ? ' aria-current="page"' : "") + '>About</a>' +
       '</nav>' +
     '</div>');
   document.body.insertBefore(head, document.body.firstChild);
@@ -93,7 +92,7 @@
         '<div><h5>Pages</h5><ul>' + PAGES.map(function (p, i) { return '<li><a href="' + pageHref(p) + '">' + pad(i + 1) + ' &nbsp;' + p.q + '</a></li>'; }).join("") + '</ul></div>' +
         '<div><h5>Contributors</h5><ul>' + PAGES.map(function (p) { return "<li>" + by(p) + "</li>"; }).join("") + '</ul></div>' +
       '</div>' +
-      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'about.html#credits">credits</a></span><span>Page allocations and titles are provisional</span></div>' +
+      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'credits.html">credits</a></span><span>Page allocations and titles are provisional</span></div>' +
     '</div>');
   document.body.appendChild(foot);
 
@@ -304,7 +303,7 @@
     }
   }
 
-  /* ---------- numbered page index (about.html) ---------- */
+  /* ---------- numbered page index (not used on any page at present) ---------- */
   var idx = $("#index");
   if (idx) {
     idx.innerHTML = PAGES.map(function (p, i) {

@@ -30,4 +30,4 @@ Pages 01, 02, 03 and 05 are written; 04 is still a draft (December 2026).
 
 ## Running it
 
-A static site with no build step: open `index.html` or serve the folder. The page list and loop evidence live in `assets/site.js`, the essays in `pages/`, and the project description, contributors and image credits in `about.html`.
+A static site with no build step: open `index.html` or serve the folder. The page list and loop evidence live in `assets/site.js`, the essays in `pages/`, and the image credits in `credits.html`.

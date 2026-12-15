@@ -31,13 +31,13 @@
   var FAQ = [
     { q: "What is this project arguing?",
       a: "That corruption and information control form a self-reinforcing loop. Informal money pays for propaganda and surveillance, and that control protects the money. Each of the five pages tests one link in the loop, with Hungary as the primary case.",
-      href: ROOT + "about.html", src: "About the project", k: "argument thesis claim loop about project" },
+      href: ROOT + "index.html#question", src: "The question", k: "argument thesis claim loop about project" },
     { q: "What counts as an informal practice here?",
       a: "Every case must show a hidden payment, a favour, or selective law enforcement. Cases where none can be shown are dropped.",
-      href: ROOT + "about.html", src: "About the project", k: "analytical test criteria" },
+      href: ROOT + "index.html#question", src: "The question", k: "analytical test criteria" },
     { q: "Which countries does the site cover?",
       a: "Hungary is the primary case on every page. It is paired with Poland on acquisition and surveillance, Serbia on resistance, Azerbaijan on the courts, and the EU itself on the money from abroad. Russia is the reference model.",
-      href: ROOT + "about.html", src: "About the project", k: "cases covered where" },
+      href: ROOT + "index.html#question", src: "The question", k: "cases covered where" },
     { q: "How did Hungary and Poland pay for Pegasus?",
       a: "Both bought it through domestic commercial intermediaries. Hungary paid approximately €6 million through Communication Technologies Ltd. In Poland, PLN 25 million came from the Justice Fund, which was originally established to assist victims of crime.",
       page: P1, k: "cost price spyware bought" },
@@ -69,10 +69,10 @@
       a: "In August 2012 Hungary sent Ramil Safarov, an Azerbaijani officer serving life for killing an Armenian officer in Budapest, back to Azerbaijan, where he was pardoned on arrival. Six weeks earlier a Laundromat shell company had begun payments of over $9 million to an offshore firm with accounts in Budapest. Nothing shows that a Hungarian official was paid, and the government denied any link.",
       page: P5, head: "Baku: the Safarov transfer", k: "Azerbaijan Laundromat Armenia pardon Velasco payments Baku" },
     { q: "Which pages are finished?", dynamic: "status", k: "written draft ready status" },
-    { q: "Who wrote this site?", dynamic: "authors", href: ROOT + "about.html", src: "About the project", k: "author students group contributors made" },
+    { q: "Who wrote this site?", dynamic: "authors", href: ROOT + "index.html#question", src: "The question", k: "author students group contributors made" },
     { q: "Where do the sources come from?",
       a: "Open sources only: international and regional press, investigative archives such as OCCRP, Forbidden Stories and Direkt36, comparative indicators from Freedom House, RSF and Transparency International, and the Global Encyclopaedia of Informality for concepts. Each finished page ends with its own reference list.",
-      href: ROOT + "about.html", src: "About the project", k: "references evidence data" },
+      href: ROOT + "index.html#question", src: "The question", k: "references evidence data" },
     { q: "What is the Global Informality Project?", viaSearch: true }
   ].filter(function (f) { return f.page === undefined || f.page >= 0; });
 
@@ -233,7 +233,6 @@
     var jobs = PAGES.map(function (p, i) {
       return getDoc(pageHref(i)).then(function (d) { readPage(i, d); }).catch(function () {});
     });
-    jobs.push(getDoc(ROOT + "about.html").then(readAbout).catch(function () {}));
     jobs.push(fetch(ROOT + "assets/gip.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(readGip).catch(function () {}));
     ready = Promise.all(jobs).then(function () {
@@ -369,7 +368,7 @@
       out = { text: pageName(d.page) + " will cover this, but it is still in draft. Its question: " + PAGES[d.page].line,
               links: [{ href: pageHref(d.page), label: pageName(d.page) + " (draft outline)" }] };
     } else if (d.kind === "about") {
-      out = { from: "About the project · " + d.head, quote: excerpt(d, r.known), links: [{ href: ROOT + "about.html", label: "About the project" }] };
+      out = { from: "About the project · " + d.head, quote: excerpt(d, r.known), links: [{ href: ROOT + "index.html#question", label: "The question" }] };
     } else {
       out = { from: pageName(d.page) + (d.head ? " · " + d.head : ""), quote: excerpt(d, r.known),
               links: [{ href: pageHref(d.page, d.headId), label: d.head ? "Read the section: " + d.head : "Read " + pageName(d.page) }] };
