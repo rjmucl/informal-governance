@@ -815,6 +815,60 @@
       (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#quiz"><div class="label">Finish &rarr;</div><h3>Take the quiz</h3></a>');
   }
 
+  /* ---------- embedded figures ---------- */
+  // A figure is a self-contained HTML file shown in a frame (iframe.fig-frame), so its own styles and
+  // scripts cannot collide with the page's. The file itself is left as its author made it. Here the frame
+  // is sized to its content, switched to its dark theme and given the site's fonts and background, and a
+  // side drawer inside it (if it has one with id "drawer") is kept within the visible part of the window.
+  $$("iframe.fig-frame").forEach(function (frame) {
+    function setup() {
+      var doc;
+      try { doc = frame.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.body || !doc.head || doc.documentElement.getAttribute("data-ig")) return;
+      var root = doc.documentElement;
+      root.setAttribute("data-ig", "1");
+      root.setAttribute("data-theme", "dark");
+      var fonts = doc.createElement("link");
+      fonts.rel = "stylesheet";
+      fonts.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap";
+      doc.head.appendChild(fonts);
+      var st = doc.createElement("style");
+      st.textContent =
+        ':root[data-theme="dark"]{--bg:#0b0b0a;--panel:#111110;--fg:#ece9e2;--mute:#b3afa5;--line:rgba(236,233,226,.16);--rule:rgba(236,233,226,.5);--doc:#e5484d;' +
+        '--font:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--disp:"IBM Plex Sans",system-ui,sans-serif}' +
+        'html{overflow:hidden}html,body{background:transparent!important}body{margin:0;padding:2px 0 8px!important}' +
+        '#fig{background:transparent!important}' +
+        '#fig h2.ttl{font:400 30px/1.15 "Newsreader","Iowan Old Style",Georgia,serif!important;letter-spacing:-.01em}';
+      doc.head.appendChild(st);
+
+      var drawer = doc.getElementById("drawer");
+      function fit() {
+        var hgt = Math.ceil(doc.body.getBoundingClientRect().height);
+        if (hgt > 50) frame.style.height = hgt + "px";
+        place();
+      }
+      // the drawer is fixed to the frame, which is as tall as the whole figure: keep it where the reader is looking
+      function place() {
+        if (!drawer) return;
+        var r = frame.getBoundingClientRect(), head = 58;
+        var visTop = Math.max(0, head - r.top), visBottom = Math.min(r.height, window.innerHeight - r.top);
+        if (visBottom - visTop < 120) return;
+        drawer.style.top = visTop + "px";
+        drawer.style.bottom = "auto";
+        drawer.style.height = (visBottom - visTop) + "px";
+      }
+      if ("ResizeObserver" in window) new ResizeObserver(fit).observe(doc.body);
+      Array.prototype.forEach.call(doc.querySelectorAll("details"), function (d) { d.addEventListener("toggle", fit); });
+      window.addEventListener("resize", fit);
+      window.addEventListener("scroll", place, { passive: true });
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+      fit();
+      frame.classList.add("ready");
+    }
+    frame.addEventListener("load", setup);
+    if (frame.contentDocument && frame.contentDocument.readyState === "complete") setup();
+  });
+
   /* ---------- word count for finished essays ---------- */
   // Counts the essay text only: section headings and paragraphs. Leaves out the draft notice,
   // the brief's question, everything from the References (or Further reading) heading on, placeholder slots and the photo credit.
@@ -822,7 +876,7 @@
     var words = 0, skip = false;
     Array.prototype.forEach.call(art.children, function (el) {
       if (el.tagName === "H2") skip = skip || /^\s*(references|further reading)\b/i.test(el.textContent);
-      if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc")) return;
+      if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc, .fig")) return;
       if (el.tagName === "H2" && /^\s*the question\b/i.test(el.textContent)) return;
       words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length;
     });

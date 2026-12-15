@@ -748,6 +748,13 @@ p { margin: 0 0 1em; }
 /* a methods note inside an essay, and a marked space for a figure that is still to come */
 .article[data-essay] > p.method:not(.lede):not(.wc):not(.credit) { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); padding-left: 20px; border-left: 1px solid var(--rule-2); }
 .article[data-essay] > .notice { margin: 32px 0; }
+/* an embedded figure: a self-contained HTML file in a frame, sized by site.js */
+.fig { margin: 44px 0 48px; padding: 0; }
+.fig > .label { margin-bottom: 14px; }
+.fig-frame { display: block; width: 100%; height: 1100px; border: 0; background: transparent; color-scheme: dark; }
+.fig figcaption { margin-top: 10px; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+.fig figcaption a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-2); }
+.fig figcaption a:hover { color: var(--red); border-color: var(--red); }
 .article h2[id] { scroll-margin-top: 96px; }
 
 /* "On this page" list in the sidebar (built in site.js) */

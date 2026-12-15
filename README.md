@@ -15,12 +15,12 @@ Hungary is the primary case throughout, from the Fidesz two-thirds majority of 2
 | | Question | Focus | Cases | Author |
 |---|---|---|---|---|
 | 01 | Who buys the tools | How surveillance tools were bought, who sold them and who profited | Hungary, Poland | Kira Li |
-| 02 | Who gets watched | Journalists, opposition figures and civil society under surveillance | Hungary, Serbia | Denise Abdymomunova |
+| 02 | Who gets watched | Journalists, opposition figures and civil society under surveillance | Hungary, Poland | Denise Abdymomunova |
 | 03 | Who gets jailed | The law as a weapon: prosecutors, courts and the Sovereignty Protection Office | Hungary, Azerbaijan | Robert Marin |
 | 04 | Who resists | Protest, investigative journalism and civic organisation | Hungary, Serbia | Ruby Leng |
 | 05 | Who gets bought abroad | Strategic corruption: Budapest's relationships with Brussels, Moscow and Baku | Hungary, EU | Eva Vidyaeva |
 
-Pages 01, 03 and 05 are written; 02 and 04 are still drafts (December 2026).
+Pages 01, 02, 03 and 05 are written; 04 is still a draft (December 2026).
 
 ## On the home page
 
