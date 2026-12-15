@@ -820,6 +820,8 @@
   // scripts cannot collide with the page's. The file itself is left as its author made it. Here the frame
   // is sized to its content, switched to its dark theme and given the site's fonts and background, and a
   // side drawer inside it (if it has one with id "drawer") is kept within the visible part of the window.
+  // the figure's own mark colours (#1f5f8b light, #7fb3e0 dark) are drawn before the frame is themed
+  var FIG_INK = "#d9d4c8", FIG_OLD = ["#1f5f8b", "#7fb3e0"];
   $$("iframe.fig-frame").forEach(function (frame) {
     function setup() {
       var doc;
@@ -838,8 +840,18 @@
         '--font:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--disp:"IBM Plex Sans",system-ui,sans-serif}' +
         'html{overflow:hidden}html,body{background:transparent!important}body{margin:0;padding:2px 0 8px!important}' +
         '#fig{background:transparent!important}' +
-        '#fig h2.ttl{font:400 30px/1.15 "Newsreader","Iowan Old Style",Georgia,serif!important;letter-spacing:-.01em}';
+        '#fig h2.ttl{font:400 30px/1.15 "Newsreader","Iowan Old Style",Georgia,serif!important;letter-spacing:-.01em}' +
+        // data marks in the site's bone colour; red stays for labels and the title rule
+        ':root[data-theme="dark"]{--fc:' + FIG_INK + ';--ev:' + FIG_INK + ';--accent:#e5484d}' +
+        '#fig .bseg.change{color:#0b0b0a!important}';
       doc.head.appendChild(st);
+      // marks the figure already drew (before the theme above existed) still carry its own blues: recolour them
+      Array.prototype.forEach.call(doc.querySelectorAll("svg [fill], svg [stroke]"), function (n) {
+        ["fill", "stroke"].forEach(function (a) {
+          var v = (n.getAttribute(a) || "").toLowerCase();
+          if (FIG_OLD.indexOf(v) > -1) n.setAttribute(a, FIG_INK);
+        });
+      });
 
       var drawer = doc.getElementById("drawer");
       function fit() {
