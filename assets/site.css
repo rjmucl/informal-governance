@@ -358,39 +358,6 @@ p { margin: 0 0 1em; }
 .timeline .r { text-align: right; }
 @media (max-width: 640px) { .cases td:first-child { font-size: 19px; } .cases td.role { font-size: 10px; } .timeline { grid-template-columns: 1fr; } .timeline .bar { display: none; } .timeline .r { text-align: left; } }
 
-/* ---------- quiz ---------- */
-.quiz { display: grid; grid-template-columns: 220px 1fr; gap: 24px 40px; }
-.qpanel { border-top: 1px solid var(--rule-2); max-width: 760px; }
-.qbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); font: 400 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-.qticks { display: flex; gap: 4px; }
-.qticks i { width: 18px; height: 3px; background: var(--rule-2); }
-.qticks i.ok { background: var(--ink); } .qticks i.no { background: var(--red); } .qticks i.cur { background: var(--ink-3); }
-.qtext { font: 400 clamp(24px, 3vw, 34px)/1.2 var(--serif); margin: 30px 0 24px; max-width: 30ch; }
-.qopts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.qopts button {
-  width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--ink);
-  font: 400 17px/1.4 var(--sans); padding: 16px 0; cursor: pointer; display: grid; grid-template-columns: 40px 1fr auto; align-items: baseline; gap: 10px;
-  transition: background .15s, padding .15s;
-}
-.qopts button .k { font: 400 12px var(--mono); color: var(--ink-3); }
-.qopts button .m { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.qopts button:hover:not(:disabled) { background: var(--bg-3); padding-left: 10px; }
-.qopts button:hover:not(:disabled) .k { color: var(--red); }
-.qopts button:disabled { cursor: default; color: var(--ink-3); }
-.qopts button.right { color: var(--ink); } .qopts button.right .m { color: var(--ink); } .qopts button.right .k { color: var(--ink); }
-.qopts button.wrong { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1px; } .qopts button.wrong .m { color: var(--red); }
-.qfeed { min-height: 84px; padding: 18px 0 0; color: var(--ink-2); font-size: 15px; max-width: 60ch; }
-.qfeed b { color: var(--ink); font-weight: 500; }
-.qnav { display: flex; justify-content: flex-end; padding: 10px 0 0; }
-.qnav button { background: none; border: 0; border-bottom: 1px solid var(--red); color: var(--ink); font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 8px 0; cursor: pointer; }
-.qnav button:disabled { opacity: 0; pointer-events: none; }
-.qresult { padding: 34px 0 10px; }
-.qresult .score { font: 300 clamp(72px, 11vw, 140px)/.85 var(--mono); letter-spacing: -.05em; }
-.qresult .score small { font-size: .32em; color: var(--ink-3); letter-spacing: 0; }
-.qresult .verdict { font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 22px 0 10px; }
-.qresult p { color: var(--ink-2); max-width: 52ch; }
-@media (max-width: 820px) { .quiz { grid-template-columns: 1fr; } }
-
 /* ---------- references (numbered) ---------- */
 .refs { list-style: none; margin: 0; padding: 0; counter-reset: r; border-top: 1px solid var(--rule-2); }
 .refs li { counter-increment: r; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
@@ -621,12 +588,6 @@ p { margin: 0 0 1em; }
   .cases td:first-child { font-size: 18px; width: auto; }
   .timeline { margin-top: 28px; gap: 10px; }
 
-  .qbar { padding: 10px 0; }
-  .qtext { font-size: 24px; margin: 22px 0 16px; }
-  .qopts button { font-size: 16px; padding: 14px 0; grid-template-columns: 28px 1fr auto; }
-  .qfeed { min-height: 64px; padding-top: 14px; }
-  .qresult .score { font-size: 84px; }
-
   .refs li { padding: 14px 0; gap: 4px 14px; }
   .refs .rt { font-size: 18px; }
   .refs.academic .rt { font-size: 15px; }
@@ -676,7 +637,6 @@ p { margin: 0 0 1em; }
   .filters button { padding: 10px 0; }
   .chip { padding: 8px 11px; }
   .loop-steps button { padding: 8px 10px; }
-  .qopts button { min-height: 52px; }
 }
 @media (max-width: 700px) {
   .feed .hud { font-size: 8.5px; letter-spacing: .08em; left: 8px; right: 8px; }

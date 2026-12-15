@@ -68,7 +68,6 @@
       '<nav class="nav" id="nav">' +
         '<a href="' + ROOT + 'index.html#pages">Pages</a>' +
         '<a href="' + ROOT + 'index.html#loop">The loop</a>' +
-        '<a href="' + ROOT + 'index.html#quiz">Quiz</a>' +
         '<a href="' + ROOT + 'about.html"' + (here === "about" ? ' aria-current="page"' : "") + '>About</a>' +
       '</nav>' +
     '</div>');
@@ -708,73 +707,6 @@
     }).join("") + '</tbody>';
   }
 
-  /* ---------- home: quiz ---------- */
-  var quiz = $("#qpanel");
-  if (quiz) {
-    var QS = [
-      { q: "The project argues that corruption and information control form a…",
-        o: ["One-way chain", "Self-reinforcing loop", "Coincidence", "Purely foreign import"], a: 1,
-        e: "Informal money pays for propaganda and surveillance, and that control protects the money." },
-      { q: "Every case on this site must show an informal practice. Which of these counts?",
-        o: ["A criminal conviction", "A leaked memo", "A hidden payment, a favour, or selective law enforcement", "Coverage on state TV"], a: 2,
-        e: "That is the analytical test. Cases where none can be shown are dropped." },
-      { q: "Baez-Camargo and Ledeneva's three modalities of informal governance are co-optation, control and…",
-        o: ["Coercion", "Capture", "Clientelism", "Camouflage"], a: 3,
-        e: "Co-optation, control and camouflage (Baez-Camargo & Ledeneva 2017) frame every page." },
-      { q: "'Caviar diplomacy' (2012) describes how which country silenced the Council of Europe?",
-        o: ["Azerbaijan", "Hungary", "Serbia", "Poland"], a: 0,
-        e: "From the European Stability Initiative's 2012 report. It is the start of the project's period." },
-      { q: "Which spyware led Poland to charge its former intelligence chiefs?",
-        o: ["Predator", "Pegasus", "FinFisher", "Candiru"], a: 1,
-        e: "Israel's Pegasus. See page 01, Who buys the tools." },
-      { q: "Which EU body did Hungary stay outside until August 2026, leaving fraud with EU money to its own prosecutors?",
-        o: ["OLAF", "The European Public Prosecutor's Office", "Europol", "The Court of Auditors"], a: 1,
-        e: "The EPPO. Hungary joined in August 2026, after the change of government. See page 05, Who gets bought abroad." },
-      { q: "Which country is used as the reference model rather than a core case?",
-        o: ["Poland", "Russia", "Serbia", "Azerbaijan"], a: 1,
-        e: "Russia is the reference model; Hungary is the primary case on every page, paired with Poland, Serbia, Azerbaijan and the EU." }
-    ];
-    var qi = 0, score = 0, log = [];
-    function ticksHtml() { return QS.map(function (_, i) { return '<i class="' + (log[i] === true ? "ok" : log[i] === false ? "no" : i === qi ? "cur" : "") + '"></i>'; }).join(""); }
-    function renderQ() {
-      var Q = QS[qi];
-      quiz.innerHTML =
-        '<div class="qbar"><span>Question ' + pad(qi + 1) + ' / ' + pad(QS.length) + '</span><span class="qticks">' + ticksHtml() + '</span></div>' +
-        '<p class="qtext">' + Q.q + '</p>' +
-        '<ul class="qopts">' + Q.o.map(function (o, i) { return '<li><button data-i="' + i + '"><span class="k">' + "ABCD"[i] + '</span><span>' + o + '</span><span class="m"></span></button></li>'; }).join("") + '</ul>' +
-        '<div class="qfeed" aria-live="polite"></div>' +
-        '<div class="qnav"><button disabled>' + (qi === QS.length - 1 ? "See result" : "Next question") + ' &rarr;</button></div>';
-      $$(".qopts button", quiz).forEach(function (b) {
-        b.addEventListener("click", function () {
-          var pick = +b.getAttribute("data-i"), ok = pick === Q.a;
-          log[qi] = ok; if (ok) score++;
-          $$(".qopts button", quiz).forEach(function (x, i) {
-            x.disabled = true;
-            if (i === Q.a) { x.classList.add("right"); $(".m", x).textContent = "Correct"; }
-            else if (i === pick) { x.classList.add("wrong"); $(".m", x).textContent = "No"; }
-          });
-          $(".qfeed", quiz).innerHTML = "<b>" + (ok ? "Logged." : "Not quite.") + "</b> " + Q.e;
-          $(".qticks", quiz).innerHTML = ticksHtml();
-          var n = $(".qnav button", quiz); n.disabled = false; n.focus({ preventScroll: true });
-        });
-      });
-      $(".qnav button", quiz).addEventListener("click", function () { qi++; qi < QS.length ? renderQ() : result(); });
-    }
-    function result() {
-      var v = score === QS.length ? ["Cleared", "Full marks. You read the file."]
-        : score >= 5 ? ["Under review", "Most of the loop is mapped. Reopen a page or two."]
-        : score >= 3 ? ["Flagged", "Some links in the loop are missing. Start with the About page."]
-        : ["File opened", "A good reason to read the five pages."];
-      quiz.innerHTML =
-        '<div class="qbar"><span>Debrief</span><span class="qticks">' + ticksHtml() + '</span></div>' +
-        '<div class="qresult"><div class="score">' + score + '<small> / ' + QS.length + '</small></div>' +
-        '<div class="verdict">Status: ' + v[0] + '</div><p>' + v[1] + '</p></div>' +
-        '<div class="qnav" style="justify-content:space-between"><a class="textlink" href="#pages">Back to the pages</a><button>Retake &#8635;</button></div>';
-      $(".qnav button", quiz).addEventListener("click", function () { qi = 0; score = 0; log = []; renderQ(); });
-    }
-    renderQ();
-  }
-
   /* ---------- topic page ---------- */
   var pid = document.body.getAttribute("data-page");
   if (pid) {
@@ -830,7 +762,7 @@
     var prev = PAGES[pi - 1], next = PAGES[pi + 1];
     $("#p-next").innerHTML =
       (prev ? '<a href="' + pageHref(prev) + '"><div class="label">&larr; Page ' + pad(pi) + '</div><h3>' + prev.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#loop"><div class="label">&larr; Back</div><h3>The loop</h3></a>') +
-      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#quiz"><div class="label">Finish &rarr;</div><h3>Take the quiz</h3></a>');
+      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#reading"><div class="label">Finish &rarr;</div><h3>Further reading</h3></a>');
   }
 
   /* ---------- embedded figures ---------- */
