@@ -30,13 +30,10 @@
   var P1 = pageIndex("who-buys-the-tools"), P2 = pageIndex("who-gets-watched"), P3 = pageIndex("who-gets-jailed"), P5 = pageIndex("who-gets-bought-abroad");
   var FAQ = [
     { q: "What is this project arguing?",
-      a: "That corruption and information control form a self-reinforcing loop. Informal money pays for propaganda and surveillance, and that control protects the money. Each of the five pages tests one link in the loop, with Hungary as the primary case.",
+      a: "That informal governance enables and sustains digital authoritarianism. Drawing on Baez-Camargo and Ledeneva's (2017) framework of co-optation, control and camouflage, each page examines one mechanism in the loop: the acquisition of surveillance capabilities, the weakening of domestic scrutiny, selective law enforcement and insulation from external accountability. Resistance shows where the loop is vulnerable.",
       href: ROOT + "index.html#question", src: "The question", k: "argument thesis claim loop about project" },
-    { q: "What counts as an informal practice here?",
-      a: "Every case must show a hidden payment, a favour, or selective law enforcement. Cases where none can be shown are dropped.",
-      href: ROOT + "index.html#question", src: "The question", k: "analytical test criteria" },
     { q: "Which countries does the site cover?",
-      a: "Hungary is the primary case on every page. It is paired with Poland on acquisition and surveillance, Serbia on resistance, Azerbaijan on the courts, and the EU itself on the money from abroad. Russia is the reference model.",
+      a: "Hungary provides the empirical thread running through the project. Poland offers a comparison within the same European institutional framework, on acquisition, surveillance and resistance; Azerbaijan shows how control changes where domestic constraints are weaker; and Page 05 looks at the relationships Hungary cultivates abroad.",
       href: ROOT + "index.html#question", src: "The question", k: "cases covered where" },
     { q: "How did Hungary and Poland pay for Pegasus?",
       a: "Both bought it through domestic commercial intermediaries. Hungary paid approximately €6 million through Communication Technologies Ltd. In Poland, PLN 25 million came from the Justice Fund, which was originally established to assist victims of crime.",
