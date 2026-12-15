@@ -660,20 +660,6 @@
     update();
   }
 
-  /* ---------- home: cases ---------- */
-  var cases = $("#cases");
-  if (cases) {
-    var CASES = [
-      ["Hungary", "Core", [1, 2, 3, 4, 5]], ["Poland", "Paired case", [1, 2]], ["Serbia", "Paired case", [4]],
-      ["Azerbaijan", "Paired case", [3]], ["EU", "Receiving end", [5]], ["Russia", "Reference model", []]
-    ];
-    cases.innerHTML = '<thead><tr><th>Case</th><th>Role</th><th>Pages</th></tr></thead><tbody>' + CASES.map(function (c) {
-      return '<tr><td>' + c[0] + '</td><td class="role' + (c[1] === "Core" ? " core" : "") + '">' + c[1] + '</td><td><span class="pg">' +
-        (c[2].length ? c[2].map(function (n) { return '<a href="' + pageHref(PAGES[n - 1]) + '" title="' + PAGES[n - 1].q + '">' + n + '</a>'; }).join("") : '<span class="dim">&mdash;</span>') +
-        '</span></td></tr>';
-    }).join("") + '</tbody>';
-  }
-
   /* ---------- topic page ---------- */
   var pid = document.body.getAttribute("data-page");
   if (pid) {
@@ -729,7 +715,7 @@
     var prev = PAGES[pi - 1], next = PAGES[pi + 1];
     $("#p-next").innerHTML =
       (prev ? '<a href="' + pageHref(prev) + '"><div class="label">&larr; Page ' + pad(pi) + '</div><h3>' + prev.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#loop"><div class="label">&larr; Back</div><h3>The loop</h3></a>') +
-      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#reading"><div class="label">Finish &rarr;</div><h3>Further reading</h3></a>');
+      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#pages"><div class="label">Finish &rarr;</div><h3>Back to the pages</h3></a>');
   }
 
   /* ---------- embedded figures ---------- */

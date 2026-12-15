@@ -26,7 +26,6 @@ Pages 01, 02, 03 and 05 are written; 04 is still a draft (December 2026).
 
 - A scroll story that follows the money round the loop in six steps.
 - An interactive diagram of the loop that links each page to its evidence and can be filtered by country.
-- A table of cases and a further reading list.
 - "Ask the site", a question box that answers by quoting the closest passage from the finished pages. Nothing is generated and nothing typed leaves the browser.
 
 ## Running it
