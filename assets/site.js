@@ -92,7 +92,7 @@
         '<div><h5>Pages</h5><ul>' + PAGES.map(function (p, i) { return '<li><a href="' + pageHref(p) + '">' + pad(i + 1) + ' &nbsp;' + p.q + '</a></li>'; }).join("") + '</ul></div>' +
         '<div><h5>Contributors</h5><ul>' + PAGES.map(function (p) { return "<li>" + by(p) + "</li>"; }).join("") + '</ul></div>' +
       '</div>' +
-      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'credits.html">credits</a></span></div>' +
+      '<div class="base"><span>Photographs: Wikimedia Commons · <a href="' + ROOT + 'credits.html">credits</a></span><span data-total-wc></span></div>' +
     '</div>');
   document.body.appendChild(foot);
 
@@ -791,18 +791,39 @@
   /* ---------- word count for finished essays ---------- */
   // Counts the essay text only: section headings and paragraphs. Leaves out the draft notice,
   // the brief's question, everything from the References (or Further reading) heading on, placeholder slots and the photo credit.
-  $$(".article[data-essay]").forEach(function (art) {
+  function countWords(art) {
     var words = 0, skip = false;
     Array.prototype.forEach.call(art.children, function (el) {
       if (el.tagName === "H2") skip = skip || /^\s*(references|further reading)\b/i.test(el.textContent);
       if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc, .fig")) return;
       if (el.tagName === "H2" && /^\s*the question\b/i.test(el.textContent)) return;
-      words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length;
+      words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9À-ɏ]/.test(w); }).length;
     });
+    return words;
+  }
+  $$(".article[data-essay]").forEach(function (art) {
+    var words = countWords(art);
     var credit = $(".credit", art);
     var line = h("p", { class: "wc" }, '<b>Word count</b> ' + words.toLocaleString("en-GB") + ' <span>essay text only, excluding references</span>');
     credit ? art.insertBefore(line, credit) : art.appendChild(line);
   });
+
+  /* ---------- total word count of the finished pages, in the footer ---------- */
+  // Fetches each finished page and counts it with the same rule as above, so the total updates itself.
+  var totalEl = $("[data-total-wc]");
+  if (totalEl && window.fetch && window.DOMParser) {
+    var done = PAGES.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !x.p.status; });
+    Promise.all(done.map(function (x) {
+      return fetch(pageHref(x.p)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+        var art = new DOMParser().parseFromString(t, "text/html").querySelector(".article[data-essay]");
+        return art ? countWords(art) : 0;
+      });
+    })).then(function (ns) {
+      var total = ns.reduce(function (a, b) { return a + b; }, 0);
+      totalEl.innerHTML = 'Total word count <b>' + total.toLocaleString("en-GB") + '</b> &middot; pages ' +
+        done.map(function (x) { return pad(x.i + 1); }).join(", ") + ', essay text only';
+    }).catch(function () { totalEl.textContent = ""; });
+  }
 
   /* ---------- pause looping SVG/CSS animations while off screen ---------- */
   if ("IntersectionObserver" in window) {
