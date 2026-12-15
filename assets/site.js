@@ -66,7 +66,6 @@
       '<span class="rec"><i></i>REC <span data-session>00:00:00</span></span>' +
       '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
       '<nav class="nav" id="nav">' +
-        '<a href="' + ROOT + 'index.html#pages">Pages</a>' +
         '<a href="' + ROOT + 'index.html#loop">The loop</a>' +
         '<a href="' + ROOT + 'about.html"' + (here === "about" ? ' aria-current="page"' : "") + '>About</a>' +
       '</nav>' +
@@ -303,7 +302,7 @@
     }
   }
 
-  /* ---------- home: numbered index ---------- */
+  /* ---------- numbered page index (about.html) ---------- */
   var idx = $("#index");
   if (idx) {
     idx.innerHTML = PAGES.map(function (p, i) {
@@ -518,7 +517,7 @@
         html =
           '<div class="ld-top label"><span><b>Page ' + pad(sel.i + 1) + '</b> / ' + pad(N) + '</span><span class="loop-steps"><button data-d="-1">&larr; prev</button><button data-d="1">next &rarr;</button></span></div>' +
           '<h3>' + p.q + '</h3><p class="ld-line">' + p.line + ' ' + p.focus + '.</p>' +
-          '<table><tr><th>Cases</th><td>' + p.countries + '</td></tr><tr><th>Level</th><td>' + p.level + '</td></tr>' +
+          '<table><tr><th>By</th><td>' + p.author + (p.status ? ' <span class="red">(' + p.status.toLowerCase() + ')</span>' : '') + '</td></tr><tr><th>Cases</th><td>' + p.countries + '</td></tr><tr><th>Level</th><td>' + p.level + '</td></tr>' +
           '<tr><th>Evidence</th><td class="chips">' + ev.join("") + '</td></tr>' +
           '<tr><th>Feeds into</th><td class="chips">' + chip("p", (sel.i + 1) % N) + '</td></tr></table>' +
           '<a class="textlink" href="' + pageHref(p) + '">Open page ' + pad(sel.i + 1) + ' &rarr;</a>';
@@ -715,7 +714,7 @@
     var prev = PAGES[pi - 1], next = PAGES[pi + 1];
     $("#p-next").innerHTML =
       (prev ? '<a href="' + pageHref(prev) + '"><div class="label">&larr; Page ' + pad(pi) + '</div><h3>' + prev.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#loop"><div class="label">&larr; Back</div><h3>The loop</h3></a>') +
-      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#pages"><div class="label">Finish &rarr;</div><h3>Back to the pages</h3></a>');
+      (next ? '<a href="' + pageHref(next) + '"><div class="label">Page ' + pad(pi + 2) + ' &rarr;</div><h3>' + next.q + '</h3></a>' : '<a href="' + ROOT + 'index.html#loop"><div class="label">Finish &rarr;</div><h3>Back to the loop</h3></a>');
   }
 
   /* ---------- embedded figures ---------- */

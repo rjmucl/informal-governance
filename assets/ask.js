@@ -305,7 +305,7 @@
   /* ---------- answers ---------- */
   function faqAnswer(f) {
     return { text: dynamicAnswer(f),
-             links: [{ href: f.href || ROOT + "index.html#pages", label: f.src || "The five pages" }] };
+             links: [{ href: f.href || ROOT + "index.html#loop", label: f.src || "The five pages" }] };
   }
 
   function answer(q) {
