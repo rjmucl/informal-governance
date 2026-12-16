@@ -66,7 +66,7 @@
         '<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12 Q12 2 23 12 Q12 22 1 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.6" fill="#e5484d"/></svg>' +
         '<span>Informal Governance</span></a>' +
       '<span class="rec"><i></i>REC <span data-session>00:00:00</span></span>' +
-      '<a class="menu-btn" href="' + ROOT + 'index.html#loop">Menu</a>' +
+      '<a class="menu-btn" href="' + ROOT + 'index.html#loop">The loop</a>' +
       '<nav class="nav" id="nav">' +
         '<a href="' + ROOT + 'index.html#loop">The loop</a>' +
       '</nav>' +
