@@ -75,6 +75,19 @@
   document.body.insertBefore(h("div", { class: "rails", "aria-hidden": "true" }), head);
 
   // On phones the "Menu" marker goes straight to the loop (the site has one destination)
+  // Header links to the loop jump there at once on the home page, instead of smooth-scrolling through the story
+  $$('a[href$="index.html#loop"]', head).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.getElementById("loop");
+      if (!target) return;
+      e.preventDefault();
+      var root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      root.style.scrollBehavior = prev;
+      if (history.replaceState) history.replaceState(null, "", "#loop");
+    });
+  });
 
   function onScroll() { head.classList.toggle("solid", window.scrollY > 40 || !document.querySelector(".hero, .p-hero")); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
