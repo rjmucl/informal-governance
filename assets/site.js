@@ -66,7 +66,7 @@
         '<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12 Q12 2 23 12 Q12 22 1 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.6" fill="#e5484d"/></svg>' +
         '<span>Informal Governance</span></a>' +
       '<span class="rec"><i></i>REC <span data-session>00:00:00</span></span>' +
-      '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
+      '<a class="menu-btn" href="' + ROOT + 'index.html#loop">Menu</a>' +
       '<nav class="nav" id="nav">' +
         '<a href="' + ROOT + 'index.html#loop">The loop</a>' +
       '</nav>' +
@@ -74,13 +74,7 @@
   document.body.insertBefore(head, document.body.firstChild);
   document.body.insertBefore(h("div", { class: "rails", "aria-hidden": "true" }), head);
 
-  var btn = $(".menu-btn", head), nav = $("#nav", head);
-  btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open);
-    btn.textContent = open ? "Close" : "Menu";
-  });
-  $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); btn.textContent = "Menu"; }); });
+  // On phones the "Menu" marker goes straight to the loop (the site has one destination)
 
   function onScroll() { head.classList.toggle("solid", window.scrollY > 40 || !document.querySelector(".hero, .p-hero")); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
