@@ -957,3 +957,24 @@ a.menu-btn { text-decoration: none; }
 .f5-detail .f5-body { font-size: 15px; max-width: 62ch; }
 .f5-tag { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 @media (max-width: 700px) { .f5-cards { grid-template-columns: minmax(0, 1fr); } .f5-tabs button { padding: 10px 12px; } .f5-tabs button + button[aria-selected="true"]::after { left: 12px; } .f5-tabs button[aria-selected="true"]::after { right: 12px; } }
+
+/* Page 03 photos: black and white, captioned like the page 01 figures */
+.fig.p3-photo { margin: 30px 0 36px; }
+.p3-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); }
+.p3-solo { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; align-items: end; }
+.p3-solo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border: 1px solid var(--rule); }
+.p3-solo figcaption { margin-top: 0; }
+.p3-name { font: 400 22px/1.2 var(--serif); color: var(--ink); }
+.p3-role { font: 400 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.p3-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.p3-p img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border: 1px solid var(--rule); }
+.p3-p b { display: block; margin-top: 8px; font: 400 16px/1.25 var(--serif); color: var(--ink); }
+.p3-p small { display: block; margin-top: 2px; font: 400 10.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.p3-photo figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; }
+.p3-cap { font: italic 400 17px/1.4 var(--serif); color: var(--ink-2); }
+.p3-cr { font: 400 11px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+.p3-cr a { color: var(--ink-3); }
+@media (max-width: 700px) { .p3-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .p3-solo { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 14px; } }
+
+/* Page 04 game (assets/figures/loop-game.html), shown in a figure frame like page 02's */
+.game-frame { height: 900px; }

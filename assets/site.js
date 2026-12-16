@@ -833,7 +833,8 @@
   // Pages are fetched, so the figure updates itself whenever any text changes.
   function wc(t) { return (t || "").split(/\s+/).filter(function (w) { return /[A-Za-z0-9\u00C0-\u024F]/.test(w); }).length; }
   function wcAll(root, sel) { return Array.prototype.reduce.call(root.querySelectorAll(sel), function (n, el) { return n + wc(el.textContent); }, 0); }
-  var totalEl = $("[data-total-wc]");
+  // not on the landing page (person, 16 Dec): the count shows in the footer of the other pages only
+  var totalEl = $("#loop") ? null : $("[data-total-wc]");
   if (totalEl && window.fetch && window.DOMParser) {
     var get = function (url) {
       return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); })
