@@ -921,23 +921,39 @@ p { margin: 0 0 1em; }
 @media (max-width: 700px) { .question .q-lead { font-size: 19px; } .question .q-lead + p { font-size: 17px; } }
 a.menu-btn { text-decoration: none; }
 
-/* Page 05 Figure 1 (.f5): Budapest's three exchanges, drawn like the page 01 figures */
-.f5 { padding: clamp(18px, 3vw, 30px); }
-.f5 .pg-title { margin-bottom: 20px; }
-.f5-svg { display: block; width: 100%; height: auto; }
-.f5-tall { display: none; max-width: 420px; margin: 0 auto; }
-@media (max-width: 620px) { .f5-wide { display: none; } .f5-tall { display: block; } }
-.f5-svg text { font-family: var(--sans); fill: var(--ink-2); }
-.f5-svg .card { fill: var(--bg-3); stroke: var(--rule-2); stroke-width: 1; }
-.f5-svg .kick { font: 500 11px var(--mono); letter-spacing: .12em; fill: var(--ink); }
-.f5-svg .dim { fill: var(--ink-3); }
-.f5-svg .ttl { font: 400 19px var(--serif); fill: var(--ink); }
-.f5-svg .body { font-size: 12.5px; }
-.f5-svg .tag { font: 500 10.5px var(--mono); letter-spacing: .12em; fill: var(--red); }
-.f5-svg .strand { stroke: #d9d4c8; stroke-opacity: .55; stroke-width: 1.2; stroke-dasharray: 4 5; fill: none; }
-.f5-svg .flow { font: 400 10.5px var(--mono); letter-spacing: .06em; fill: var(--ink-2); }
-.f5-svg .arr { fill: var(--red); }
+/* Page 05 Figure 1 (.f5): Budapest's three exchanges on a map, drawn like the page 01 figures; script in assets/figures/f5.js */
+.f5 { padding: clamp(18px, 3vw, 30px); min-width: 0; }
+.f5 .pg-title { margin-bottom: 16px; }
+.f5-tabs { contain: inline-size; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 0; }
+.f5-tabs::-webkit-scrollbar { display: none; }
+.f5-tabs button { flex: none; white-space: nowrap; padding: 12px 16px; }
+.f5-tabs button:first-child { padding-left: 0; }
+.f5-tabs button + button[aria-selected="true"]::after { left: 16px; }
+.f5-tabs button[aria-selected="true"]::after { right: 16px; }
+.f5-svg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #0e0e0d; border-bottom: 1px solid var(--rule); }
+.f5-svg .ctry { fill: #1b1b19; stroke: rgba(236, 233, 226, .16); stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.f5-svg .ctry.key { fill: #26251f; cursor: pointer; transition: fill .3s; }
+.f5-svg .ctry.key:hover { fill: #302e27; }
+.f5-svg .ctry.on { fill: rgba(229, 72, 77, .16); stroke: var(--red); stroke-width: 1.2; }
+.f5-svg .strand { fill: none; stroke: #d9d4c8; stroke-opacity: .55; stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.f5-svg.zoomed .strand { stroke-opacity: .3; }
 .f5-svg .hub { fill: var(--red); }
-.f5-svg .ring { fill: none; stroke: var(--red-dim); stroke-width: 10; }
-.f5-svg .hubl { font: 500 12px var(--mono); letter-spacing: .16em; fill: var(--ink); }
-.f5-svg .note { font: 400 10.5px var(--mono); letter-spacing: .06em; fill: var(--ink-3); }
+.f5-svg .ring { fill: none; stroke: var(--red-dim); }
+.f5-svg .dot { fill: #d9d4c8; }
+.f5-svg .pl-0 .dot, .f5-svg .pl--1 .dot { fill: var(--ink-3); }
+.f5-svg .plabel { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; fill: var(--ink); paint-order: stroke; stroke: #0e0e0d; stroke-width: calc(3px * var(--u, 1)); }
+.f5-svg .pl-0 .plabel, .f5-svg .pl--1 .plabel { fill: var(--ink-2); }
+.f5-svg .flow { font-family: var(--mono); letter-spacing: .06em; fill: var(--ink-2); paint-order: stroke; stroke: #0e0e0d; stroke-width: calc(3px * var(--u, 1)); }
+.f5-panel { padding-top: 18px; }
+.f5-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.f5-card, .f5-detail { display: flex; flex-direction: column; gap: 6px; text-align: left; background: var(--bg-3); border: 1px solid var(--rule-2); padding: 14px 16px; color: var(--ink-2); font: inherit; }
+.f5-card { cursor: pointer; }
+.f5-card:hover { border-color: var(--red); }
+.f5-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.f5-kick { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.f5-kick span { color: var(--ink-3); }
+.f5-ttl { font: 400 19px/1.2 var(--serif); color: var(--ink); }
+.f5-body { margin: 0; font: 400 13.5px/1.5 var(--sans); color: var(--ink-2); }
+.f5-detail .f5-body { font-size: 15px; max-width: 62ch; }
+.f5-tag { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+@media (max-width: 700px) { .f5-cards { grid-template-columns: minmax(0, 1fr); } .f5-tabs button { padding: 10px 12px; } .f5-tabs button + button[aria-selected="true"]::after { left: 12px; } .f5-tabs button[aria-selected="true"]::after { right: 12px; } }
