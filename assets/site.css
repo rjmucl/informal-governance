@@ -865,3 +865,30 @@ p { margin: 0 0 1em; }
   .pg-portrait, .pg-person { width: 58px; height: 58px; }
   .pg-tabs button { padding: 10px 14px; }
 }
+
+/* ---------- readability pass (16 Dec): slightly larger text, brighter faint labels ---------- */
+:root { --ink-3: #8e8a80; }
+.article p { font-size: 19px; color: #d6d2c9; }
+.label { font-size: 12px; }
+.rec, .story-count, .legend, .loop-steps, .ask-x { font-size: 12px; }
+.p-meta dl { font-size: 13px; }
+.p-meta dt, .p-meta .toc .label, .loop-detail th, .site-foot h5, .hero-top .wrap { font-size: 11px; }
+.p-meta .toc a { font-size: 14px; color: var(--ink-2); }
+.loop-detail td { font-size: 14px; }
+.chip, .filters button { font-size: 13px; }
+.credit, .article .credit { font-size: 12px; }
+.article .wc { font-size: 13px; }
+.site-foot { font-size: 15px; }
+.site-foot .base { font-size: 12px; }
+.refs.academic .rt, .article .refs.academic .rt, .question .refs.academic .rt { font-size: 15.5px; }
+.redact { font-size: .82em; }
+.pg-meta, .pg-source, .pg-eyebrow, .pg-branch span, .pg-footer { font-size: 12px; }
+.pg-node small { font-size: 11.5px; }
+.pg-relation { font-size: 13px; }
+.ask-log p, .ask-a blockquote, .ask-faq button { font-size: 16px; }
+.ask-src { font-size: 12px; }
+.ask-log .ask-by { font-size: 11.5px; }
+@media (max-width: 700px) {
+  .article p { font-size: 17.5px; }
+  .legend { font-size: 11px; }
+}
