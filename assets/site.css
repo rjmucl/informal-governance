@@ -987,3 +987,7 @@ a.menu-btn { text-decoration: none; }
 .p3-float .p3-cr { font-size: 10px; line-height: 1.45; }
 .article h2 { clear: both; }
 @media (max-width: 520px) { .fig.p3-float { width: 132px; margin-right: 16px; } .p3-float .p3-name { font-size: 16px; } }
+
+/* word count under the home page's section 00 text */
+#question .q-wc { font: 400 12px/1.6 var(--mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--rule-2); }
+#question .q-wc b { color: var(--red); font-weight: 500; margin-right: 6px; }

@@ -841,7 +841,7 @@
         .then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
     };
     var parts = [get(ROOT + "index.html").then(function (d) {
-      return wcAll(d, ".hero h1, .hero .sub p, .story .step h2, .story .step p, #question .body > p");
+      return wcAll(d, ".hero h1, .hero .sub p, .story .step h2, .story .step p, #question .body > p:not(.wc)");
     })];
     var cards = EVIDENCE.reduce(function (n, e) { return n + wc(e.name) + wc(e.text); }, 0);
     PAGES.forEach(function (p) {
