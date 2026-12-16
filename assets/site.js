@@ -33,9 +33,9 @@
   };
 
   var PAGES = [
-    { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who supplies, who profits",
+    { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who facilitates, who authorizes",
       line: "Who facilitates these purchases, how are they authorized?",
-      focus: "How Pegasus and other tools were bought, who sold them and who profited", countries: "Hungary, Poland", level: "National",
+      focus: "How Pegasus was bought, who brokered the deals and how they were authorized", countries: "Hungary, Poland", level: "National",
       author: "Journalist 1", status: "", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
       line: "Why these capabilities are deployed against watchdogs, what happens to those targeted, and how surveillance potentially protects informal power from scrutiny.",
