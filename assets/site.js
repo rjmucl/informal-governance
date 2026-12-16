@@ -812,7 +812,7 @@
     if (given && /^\d+$/.test(given)) return +given;
     var words = 0, skip = false;
     Array.prototype.forEach.call(art.children, function (el) {
-      if (el.tagName === "H2") skip = skip || /^\s*(references|further reading)\b/i.test(el.textContent);
+      if (el.tagName === "H2") skip = skip || /^\s*(references|bibliography|hyperlinks|further reading)\b/i.test(el.textContent);
       if (skip || el.matches(".notice, .lede, .refs, .slot, .credit, .wc, .fig")) return;
       if (el.tagName === "H2" && /^\s*the question\b/i.test(el.textContent)) return;
       words += el.textContent.split(/\s+/).filter(function (w) { return /[A-Za-z0-9À-ɏ]/.test(w); }).length;

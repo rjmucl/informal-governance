@@ -173,7 +173,7 @@
       if (stop) return;
       if (c.tagName === "H2") {
         head = clean(c.textContent);
-        if (/^references\b/i.test(head)) { stop = true; return; }
+        if (/^(references|bibliography|hyperlinks|further reading)\b/i.test(head)) { stop = true; return; }
         if (/^the question\b/i.test(head)) { head = ""; headId = ""; } else headId = slug(head);
         return;
       }
