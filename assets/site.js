@@ -822,7 +822,7 @@
   $$(".article[data-essay]").forEach(function (art) {
     var words = countWords(art);
     var credit = $(".credit", art);
-    var line = h("p", { class: "wc" }, '<b>Word count</b> ' + words.toLocaleString("en-GB") + ' <span>essay text only, excluding references</span>');
+    var line = h("p", { class: "wc" }, '<b>Word count</b> ' + words.toLocaleString("en-GB") + ' <span>essay text only, excluding bibliography</span>');
     credit ? art.insertBefore(line, credit) : art.appendChild(line);
   });
 
@@ -852,7 +852,7 @@
     });
     Promise.all(parts).then(function (ns) {
       var total = ns.reduce(function (a, b) { return a + b; }, cards);
-      totalEl.innerHTML = 'Website word count <b>' + total.toLocaleString("en-GB") + '</b> &middot; all pages, excluding references, credits and navigation';
+      totalEl.innerHTML = 'Website word count <b>' + total.toLocaleString("en-GB") + '</b> &middot; all pages, excluding bibliography, credits and navigation';
     }).catch(function () { totalEl.textContent = ""; });
   }
 
