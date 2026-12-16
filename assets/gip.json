@@ -1,5 +1,5 @@
 {
- "_note": "Concept notes for the Ask the site helper, drawn from the Global Informality Project (in-formality.com). For each entry: t = entry title, by = entry author(s), q = a short phrase quoted word for word from the entry, s = a one or two sentence summary written for this site (not the entry's wording), k = extra words used only for matching questions, u = link to the entry. Read on 14 December 2026 (Blat from a copy stored on 25 October 2026). about = general notes on the project, clusters = its thematic clusters, entries = single entries. The Global Encyclopaedia of Informality is published under CC BY 4.0; other content on in-formality.com is all rights reserved, so only short quotations are used here and every note links to its source.",
+ "_note": "Concept notes for the Ask the site helper, drawn from the Global Informality Project (in-formality.com). For each entry: t = entry title, by = entry author(s), q = a short phrase quoted word for word from the entry, s = a one or two sentence summary written for this site (not the entry's wording), k = extra words used only for matching questions, u = link to the entry. Read on 14 December 2026 (Resistance, Non-conformity, Samizdat and functional ambivalence on 16 December 2026) (Blat from a copy stored on 25 October 2026). about = general notes on the project, clusters = its thematic clusters, entries = single entries. The Global Encyclopaedia of Informality is published under CC BY 4.0; other content on in-formality.com is all rights reserved, so only short quotations are used here and every note links to its source.",
  "search": "https://www.in-formality.com/wiki/index.php?title=Special%3ASearch&fulltext=1&search=",
  "about": [
   {
@@ -17,6 +17,15 @@
    "s": "An umbrella term for unregulated activities that escape formal oversight, including hidden practices that fill the gaps formal institutions leave. The project treats them as ambivalent: they help people get by, and they can also undermine formal systems.",
    "k": "informal practice practices informality definition",
    "u": "https://www.in-formality.com/wiki/index.php?title=What_is_informality%3F"
+  },
+  {
+   "t": "Functional ambivalence",
+   "c": "",
+   "by": "Alena Ledeneva",
+   "q": "informal shortcuts are both a problem (subversive) and a solution (supportive of actors and systems)",
+   "s": "Ledeneva's term for the double nature of informality: the same practices that keep a system and its people going can also undermine it. Page 04 uses it to explain why networks that sustain power from above can also support resistance from below.",
+   "k": "functional ambivalence ambivalent double-edged informal view of the world ledeneva 2018 introduction",
+   "u": "https://www.in-formality.com/wiki/index.php?title=The_informal_view_of_the_world"
   }
  ],
  "clusters": [
@@ -47,6 +56,20 @@
    "s": "A cluster of practices that use the strict wording of rules to defeat their purpose, so that formal law ends up serving informal interests.",
    "k": "letter spirit rules law loophole gaming cluster category",
    "u": "https://www.in-formality.com/wiki/index.php?title=Category:Playing_the_letter_of_the_rules_against_their_spirit"
+  },
+  {
+   "t": "Resistance",
+   "q": "The following entries illustrate resistance, which we see is multivalent and poly-directional",
+   "s": "A cluster of entries on how people push back against power, often sideways rather than head on. Page 04 of this site uses it for the tactics that civil society uses to expose and work around the network.",
+   "k": "resistance cluster category protest opposition push back tactics weapons of the weak de certeau scott",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Resistance"
+  },
+  {
+   "t": "Non-conformity",
+   "q": "This cluster focuses on the informal practices associated with non-conformism",
+   "s": "A cluster of entries on everyday practices that refuse to conform, in the grey zone between cultural resistance and political protest. Page 04 of this site cites it for satire, encrypted chats and everyday refusal.",
+   "k": "non-conformity nonconformity non-conformism cluster category satire refusal everyday dissent",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Category:Non-conformity"
   }
  ],
  "entries": [
@@ -292,6 +315,15 @@
    "s": "The Polish term for getting things arranged through relatives, friends or acquaintances in useful positions instead of through formal procedure. It spread under communism, when goods were scarce, and the entry says it is giving way to formal channels, especially among younger people.",
    "k": "załatwianie arrange fix connections favours",
    "u": "https://www.in-formality.com/wiki/index.php?title=Zalatwianie_(Poland)"
+  },
+  {
+   "t": "Samizdat (USSR)",
+   "c": "Resistance",
+   "by": "Jillian Forsyth",
+   "q": "Reproduction of censored and underground publications by hand, passed from reader to reader",
+   "s": "Self-published copies of censored texts that circulated hand to hand in the Soviet Union, outside state control. Page 04 calls Átlátszó's anonymous leaking platform a digital samizdat.",
+   "k": "samizdat underground self-published censorship leak leaking platform secure dropbox",
+   "u": "https://www.in-formality.com/wiki/index.php?title=Samizdat_%28USSR%29"
   }
  ]
 }
