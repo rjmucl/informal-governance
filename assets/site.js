@@ -34,7 +34,7 @@
 
   var PAGES = [
     { id: "who-buys-the-tools", q: "Who buys the tools", title: "Acquisition: who supplies, who profits",
-      line: "Who facilitates these purchases, and how are they authorised?",
+      line: "Who facilitates these purchases, how are they authorized?",
       focus: "How Pegasus and other tools were bought, who sold them and who profited", countries: "Hungary, Poland", level: "National",
       author: "Journalist 1", status: "", img: IMG.camera, cam: "CAM 04", loc: "Street · Unlisted", coords: "--.---N --.---E" },
     { id: "who-gets-watched", q: "Who gets watched", title: "Surveillance of watchdogs",
