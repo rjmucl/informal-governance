@@ -991,3 +991,6 @@ a.menu-btn { text-decoration: none; }
 /* word count under the home page's section 00 text */
 #question .q-wc { font: 400 12px/1.6 var(--mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--rule-2); }
 #question .q-wc b { color: var(--red); font-weight: 500; margin-right: 6px; }
+
+/* Figure 2 (page 01) on phones: keep "Communication" on one line in the middle node */
+@media (max-width: 520px) { .pg-node strong { font-size: 13.5px; overflow-wrap: break-word; } }
