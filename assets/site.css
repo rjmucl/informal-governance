@@ -915,3 +915,7 @@ p { margin: 0 0 1em; }
   .question .q-lead { font-size: 20px; }
   .question .q-lead + p { font-size: 18px; }
 }
+/* section 00 eased back a step (16 Dec) */
+.question .q-lead { font-size: clamp(20px, 1.95vw, 24px); }
+.question .q-lead + p { font-size: 18.5px; }
+@media (max-width: 700px) { .question .q-lead { font-size: 19px; } .question .q-lead + p { font-size: 17px; } }
