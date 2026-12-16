@@ -978,3 +978,12 @@ a.menu-btn { text-decoration: none; }
 
 /* Page 04 game (assets/figures/loop-game.html), shown in a figure frame like page 02's */
 .game-frame { height: 900px; }
+
+/* Page 03: Karacsony portrait floats left, the paragraph wraps round its right; name, role and photo credit sit under the photo */
+.fig.p3-float { float: left; width: 200px; margin: 6px 26px 14px 0; }
+.p3-float img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border: 1px solid var(--rule); }
+.p3-float figcaption { margin-top: 10px; padding-top: 8px; }
+.p3-float .p3-name { font-size: 18px; }
+.p3-float .p3-cr { font-size: 10px; line-height: 1.45; }
+.article h2 { clear: both; }
+@media (max-width: 520px) { .fig.p3-float { width: 132px; margin-right: 16px; } .p3-float .p3-name { font-size: 16px; } }
