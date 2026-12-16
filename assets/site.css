@@ -892,3 +892,26 @@ p { margin: 0 0 1em; }
   .article p { font-size: 17.5px; }
   .legend { font-size: 11px; }
 }
+
+/* ---------- readability pass 2 (16 Dec): larger again on the pages and in section 00 ---------- */
+.article p { font-size: 21px; line-height: 1.68; }
+.p-hero .kq-t { font-size: clamp(19px, 1.9vw, 24px); }
+.p-meta dl { font-size: 14px; }
+.p-meta dt, .p-meta .toc .label { font-size: 12px; }
+.p-meta .toc a { font-size: 15px; }
+.refs.academic .rt, .article .refs.academic .rt, .question .refs.academic .rt { font-size: 16.5px; }
+.credit, .article .credit { font-size: 13px; }
+.article .wc { font-size: 14px; }
+.pg-copy blockquote { font-size: clamp(23px, 3vw, 35px); }
+.pg-name { font-size: 18px; }
+.pg-meta, .pg-source, .pg-eyebrow, .pg-branch span, .pg-footer { font-size: 13px; }
+.pg-node small { font-size: 12.5px; }
+.pg-node strong { font-size: clamp(16px, 2.2vw, 22px); }
+.pg-relation { font-size: 14px; }
+.question .q-lead { font-size: clamp(21px, 2.1vw, 26px); }
+.question .q-lead + p { font-size: 20px; line-height: 1.65; color: #d6d2c9; }
+@media (max-width: 700px) {
+  .article p { font-size: 18.5px; }
+  .question .q-lead { font-size: 20px; }
+  .question .q-lead + p { font-size: 18px; }
+}
